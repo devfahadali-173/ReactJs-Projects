@@ -1,0 +1,15 @@
+:root{
+    --button-bg:#f9c454;
+    --button-color:#ffffff;
+    --bg-color:#f9c454;
+    --bg-card:white;
+    --icon--bg:#efefef;
+    --heading-color:#f9c454;
+    --bg-herosection:#e4f6ff;
+    --text-color:#8b4747;
+    --black-color:black;
+}
+*{
+    margin: 0;
+    padding: 0;
+}

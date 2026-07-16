@@ -1,0 +1,24 @@
+import { useState } from 'react'
+import './App.css'
+import { Routes, Route } from 'react-router-dom';
+import LoginPage from './Components/LoginPage'
+import SignUp from './Components/SignUp'
+import Protected from './Components/Protected';
+import Cart from './Components/Cart';
+import HomePage from './Components/HomePage';
+import Navbar from './Components/Navbar';
+
+function App() {
+  return (
+   <>
+  <Routes>
+      <Route path="/" element={<Protected Component={HomePage}/>}/>
+      <Route path="/Cart" element={<Protected Component={Cart}/>}/>
+      <Route path="/Login" element={<LoginPage/>}/>
+      <Route path="/signup" element={<SignUp/>}/>
+  </Routes>
+   </>
+  )
+}
+
+export default App

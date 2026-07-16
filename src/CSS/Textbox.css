@@ -1,0 +1,8 @@
+.forminput input{
+padding: 10px;
+width: stretch;
+overflow: hidden;
+}
+.forminput{
+    width: 100%;
+}

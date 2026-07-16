@@ -1,0 +1,11 @@
+.button{
+    background-color: var(--button-bg);
+    color: var(--button-color);
+    border: 2px solid var(--button-bg);
+    width: 100%;
+    padding: 10px;
+    font-size: medium;
+    font-family: sans-serif;
+    margin-top:8px ;
+}
+
