@@ -1,0 +1,16 @@
+.Categories {
+  margin: 10px;
+}
+.Categories__Card {
+  margin-block-start: 20px;
+  margin-inline: 20px;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  gap: 20px;
+}
+.Categories h1{
+  margin-block-start: 30px;
+  font-weight: 900;
+}

@@ -1,0 +1,29 @@
+.CategoriesCard{
+/* min-height: 200px;
+background-color: rgb(255, 222, 222); */
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-content: center;
+align-items: center;
+border-radius: 15px;
+background-color: var(--bg-categoriecard);
+padding: 30px;
+@media screen and (width <= 600px) {
+  padding-inline: 100px;
+  /* margin-inline: 20px; */
+}
+}
+.CategoriesCard img{
+  max-width: 200px;
+  width: auto;
+  /* padding: 30px; */
+  border-radius: 15px;
+}
+
+.CategoriesCard h1{
+  /* font-weight: 00; */
+  padding-block-start: 5px;
+  /* margin-block-start:30px ; */
+
+}
