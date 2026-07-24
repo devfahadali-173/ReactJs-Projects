@@ -1,6 +1,6 @@
 export async function getProductsByCategory(slug) {
     let response = await fetch(
-        `https://dummyjson.com/products/category/groceries`,
+        `https://dummyjson.com/products/category/${slug}?limit=12`,
     );
     console.log(slug);
     let data = await response.json();

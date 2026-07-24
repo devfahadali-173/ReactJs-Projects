@@ -3,7 +3,7 @@ import CategoriesCard from "./CategoriesCard";
 import "../CSS/HomePageCategories.css";
 import { data, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
-// import { getProductsData } from "../Fetch/Api.js";
+import { getProductsByCategory } from "../fetch/Api.js";
 import { Navigate } from "react-router-dom";
 function HomepagCategories() {
   const navigate = useNavigate();
@@ -23,7 +23,7 @@ function HomepagCategories() {
     {
       id: 3,
       name: "Smart Phone",
-      image: "src\\assets\\mobilephone1.png",
+      image: "src\\assets\\Mobilephone1.png",
       slug: "smartphones",
     },
     {

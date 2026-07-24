@@ -2,7 +2,8 @@ import React from "react";
 import Navbar from "./Navbar";
 import "../CSS/Homepage.css";
 import HeroSection from "./HeroSection";
-import HomepagCategories from "./HomepagCategories";
+// import HomepagCategories from "./HomepagCategories";
+import HomepagCategories from "./HomepageCategories";
 import TrendingProductsCards from "./TrendingProductsCards";
 import Skeleton from 'react-loading-skeleton'
 import FAQ from "./FAQ";
@@ -14,7 +15,7 @@ const HomePage = () => {
       <div className="HomePage">
         <HeroSection/>
       </div>
-      {/* <HomepagCategories/> */}
+      <HomepagCategories/>
       <TrendingProductsCards/>
       <FAQ/>
       <Footer/>

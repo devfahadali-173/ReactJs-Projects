@@ -4,11 +4,12 @@ import { useState } from "react";
 import "../CSS/TrendingProductsCards.css";
 import TrendingCards from "./TrendingCards";
 // import { fetchAllCategories } from "../Fetch/Api.js";
-import { fetchAllCategories } from "../Fetch/Api.js";
-import { getProductsByCategory } from "../Fetch/Api.js";
+// import { fetchAllCategories } from "..fetch/Api.js";
+// import { getProductsByCategory } from "../fetch/Api.js";
 // import { getprodectsbyslug } from "../Fetch/Api.js";
 // import { getprodectsbyslug } from "../Fetch/Api.js";
 // import { getProductsByCategory } from "../Fetch/Api.js";
+import { fetchAllCategories, getProductsByCategory } from "../fetch/Api.js";
 function TrendingProductsCards() {
   const [CategoriesData, setCategoriesData] = useState([]);
   const [AllProducts, setAllProducts] = useState([]);
@@ -16,25 +17,25 @@ function TrendingProductsCards() {
   const [Laptop, setLaptop] = useState([]);
   const [showData, setShowData] = useState("All");
   const [isloading, setisloading] = useState(true);
-  const loadingSlots = Array(8).fill(1,2,3,4,5,6,7,8);
+  const loadingSlots =Array(8).fill(0);
   useEffect(() => {
     const di = [1, 3, 4, 4];
     async function getProductsData() {
       const data = await fetchAllCategories();
-      const filtereddata=data.filter((e)=>e.rating>=3.5)
+      const filtereddata=data.filter((e)=>e.rating>=3)
       setCategoriesData(filtereddata);
       setisloading(false);
     }
     async function getGrocery() {
       const data = await getProductsByCategory("groceries");
-     const filtereddatagroceries=data.filter((e)=>e.rating>=3.5)
+     const filtereddatagroceries=data.filter((e)=>e.rating>=3)
       // console.log(filtereddatagroceries);
       setGrocery(filtereddatagroceries);
       setisloading(false);
     }
     async function getLaptop() {
       const data = await getProductsByCategory("laptops");
-      const filtereddatalaptop=data.filter((e)=>e.rating>=3.5)
+      const filtereddatalaptop=data.filter((e)=>e.rating>=3)
       setLaptop(filtereddatalaptop);
       setisloading(false);
     }

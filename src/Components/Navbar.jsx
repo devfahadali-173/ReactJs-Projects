@@ -27,7 +27,7 @@ function Navbar() {
       <div className="Navbar">
         <div className="Navbar__Logo">
          
-          <img src="src\assets\freshmart_logo_preview.png" alt="" loading="lazy" />
+          <img src="/src\assets\freshmart_logo_preview.png" alt="" loading="lazy" />
         </div>
 
         <div className="Navbar__Pages">

@@ -30,7 +30,7 @@ hr {
 .HomePage__Card--2 {
   min-height: 100vh;
   padding-block-start: 60px;
-  background-image: url(icecream.jpg);
+  background-image: url(/icecream.jpg);
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
@@ -50,7 +50,7 @@ hr {
 .HomePage__Card--1 {
   padding-block-start: 60px;
   min-height: 100vh;
-  background-image: url(pexels-su-ji-251768595-31031852.jpg);
+  background-image: url(/pexels-su-ji-251768595-31031852.jpg);
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
@@ -70,7 +70,7 @@ hr {
 }
 .HomePage__heroSection {
   min-height: 100vh;
-  background-image: url(juicebottle.jpg);
+  background-image: url(/juicebottle.jpg);
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
