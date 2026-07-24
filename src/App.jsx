@@ -7,6 +7,7 @@ import Protected from './Components/Protected';
 import Cart from './Components/Cart';
 import HomePage from './Components/HomePage';
 import Navbar from './Components/Navbar';
+// import ProductPage from './Components/ProductPage';
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
   <Routes>
       <Route path="/" element={<Protected Component={HomePage}/>}/>
       <Route path="/Cart" element={<Protected Component={Cart}/>}/>
+      {/* <Route path="/product/:slug" element={<Protected Component={ProductPage}/>}/> */}
       <Route path="/Login" element={<LoginPage/>}/>
       <Route path="/signup" element={<SignUp/>}/>
   </Routes>

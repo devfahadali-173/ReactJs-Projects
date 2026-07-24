@@ -1,23 +1,63 @@
 import React, { useState } from "react";
 import "../CSS/Navbar.css";
 import Button from "./Button";
+// import logo from "../../public/freshmart_logo_preview.png";
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 function Navbar() {
   const [profileNavbar, setProfileNavbar] = useState(false);
   const [SearchBarShow, setSearchBarShow] = useState(false);
   const [FavouritesShow, setFavouriteShow] = useState(false);
   const [CartShow, setCartShow] = useState(false);
-  // console.log(profileNavbar);
-
+  const navigate = useNavigate();
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    return localStorage.getItem("darkmode") === "true";
+  });
+  useEffect(() => {
+    if (isDarkMode) {
+      localStorage.setItem("darkmode", "true");
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      localStorage.setItem("darkmode", "false");
+      document.documentElement.removeAttribute("data-theme");
+    }
+  }, [isDarkMode]);
   return (
     <>
       <div className="Navbar">
         <div className="Navbar__Logo">
-          <img src="freshmart_logo_preview.png" alt="" />
+         
+          <img src="src\assets\freshmart_logo_preview.png" alt="" loading="lazy" />
         </div>
-        
+
         <div className="Navbar__Pages">
           <div class="Navbar_Searchbar">
-            <input type="text" name="" id="input__SearchBar" placeholder="Enter the Product name"/>
+            <input
+              type="text"
+              name=""
+              id="input__SearchBar"
+              placeholder="Enter the Product name"
+            />
+          </div>
+          <div
+            className="Navbar__icons Navbar__Home"
+            onClick={() => navigate("/")}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-house-icon lucide-house"
+            >
+              <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+              <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            </svg>
           </div>
           <div
             className="Navbar__icons Navbar__Profile"
@@ -58,7 +98,10 @@ function Navbar() {
               <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
             </svg>
           </div>
-          <div className="Navbar__icons Navbar__Cart" onClick={() => setCartShow(true)}>
+          <div
+            className="Navbar__icons Navbar__Cart"
+            onClick={() => setCartShow(true)}
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -96,12 +139,39 @@ function Navbar() {
               <circle cx="11" cy="11" r="8" />
             </svg>
           </div>
+          <div
+            className="Navbar__icons Navbar__DarkMode "
+            // onClick={() => setSearchBarShow(true)}
+            onClick={() => setIsDarkMode(!isDarkMode)}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-moon-icon lucide-moon"
+            >
+              {isDarkMode ? (
+                <>
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                </>
+              ) : (
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              )}
+            </svg>
+          </div>
         </div>
         <div
           className={`navbar__mobileView--Profile ${profileNavbar ? "is-open" : ""}`}
         >
           <div
-            className="navbar__closingNavbarIcon"
+            className="navbar__closingNavbarIcon navbar_closingicon"
             onClick={() => setProfileNavbar(false)}
           >
             <a className="header__navLink">
@@ -122,13 +192,13 @@ function Navbar() {
               </svg>
             </a>
           </div>
-          <h1>Profile</h1>
+          <h1 className="Profile__heading">Profile</h1>
         </div>
         <div
           className={`navbar__mobileView--Favourite ${FavouritesShow ? "is-open" : ""}`}
         >
           <div
-            className="navbar__closingNavbarIcon"
+            className="navbar__closingNavbarIcon navbar_closingicon"
             onClick={() => setFavouriteShow(false)}
           >
             <a className="header__navLink">
@@ -149,13 +219,13 @@ function Navbar() {
               </svg>
             </a>
           </div>
-          <h1>Favourite</h1>
+          <h1 className="Favourite__heading">Favourite</h1>
         </div>
         <div
           className={`navbar__mobileView--Cart ${CartShow ? "is-open" : ""}`}
         >
           <div
-            className="navbar__closingNavbarIcon"
+            className="navbar__closingNavbarIcon navbar_closingicon"
             onClick={() => setCartShow(false)}
           >
             <a className="header__navLink">
@@ -176,13 +246,13 @@ function Navbar() {
               </svg>
             </a>
           </div>
-          <h1>Cart</h1>
+          <h1 className="Cart__heading">Cart</h1>
         </div>
         <div
           className={`navbar__mobileView--Search ${SearchBarShow ? "is-open" : ""}`}
         >
           <div
-            className="navbar__closingNavbarIcon"
+            className="navbar__closingNavbarIcon navbar_closingicon"
             onClick={() => setSearchBarShow(false)}
           >
             <a className="header__navLink">

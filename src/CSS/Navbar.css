@@ -15,7 +15,7 @@
 }
 .Navbar__Logo {
   /* max-width: 80%; */
-  width: 250px;
+  width: 320px;
   padding-left: 40px;
   /* display: flex; */
   @media screen and (width >= 560px) {
@@ -167,6 +167,10 @@ img {
   width: 100%;
   font-size: larger;
   padding-block: 8px;
+  background-color: var(--bg-input);
+  border-radius: 15px;
+  border:2px solid var(--bg-input);
+  margin-block-start: 4px;
 }
 
 .Navbar__icons {
@@ -174,4 +178,41 @@ img {
   padding-block: 4px;
   padding-inline: 8px;
   margin-block-start: 7px;
+}
+
+.Profile__heading{
+      color: var(--h1-color);
+    font-size: 34px;
+    font-weight: 500;
+    margin-block-start: 10px;
+    /* margin-inline-start: 25px; */
+    margin-inline-start: 10px;
+
+}
+.Favourite__heading{
+      color: var(--h1-color);
+    font-size: 34px;
+    font-weight: 500;
+    margin-block-start: 10px;
+    /* margin-inline-start: 25px; */
+    margin-inline-start: 10px;
+
+}
+.Cart__heading{
+      color: var(--h1-color);
+    font-size: 34px;
+    font-weight: 500;
+    margin-block-start: 10px;
+    margin-inline-start: 10px;
+    margin-inline-start: 10px;
+
+}
+
+.navbar_closingicon{
+  color: var(--h1-color);
+    font-size: 34px;
+    font-weight: 500;
+    margin-block-start: 10px;
+    margin-inline-start: 10px;
+
 }

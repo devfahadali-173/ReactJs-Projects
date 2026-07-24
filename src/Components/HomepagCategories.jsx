@@ -25,8 +25,6 @@ function HomepagCategories() {
         <h1>Categories</h1>
         <div class="Categories__Card">
           {CategoriesData.map((e) => (
-            // console.log(e.title),
-            // console.log(e.images),
             <CategoriesCard key={e.id} image={e.images} name={e.title} />
           ))}
         </div>

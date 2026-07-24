@@ -3,8 +3,12 @@ import { useEffect } from "react";
 import { useState } from "react";
 import "../CSS/TrendingProductsCards.css";
 import TrendingCards from "./TrendingCards";
+// import { fetchAllCategories } from "../Fetch/Api.js";
 import { fetchAllCategories } from "../Fetch/Api.js";
 import { getProductsByCategory } from "../Fetch/Api.js";
+// import { getprodectsbyslug } from "../Fetch/Api.js";
+// import { getprodectsbyslug } from "../Fetch/Api.js";
+// import { getProductsByCategory } from "../Fetch/Api.js";
 function TrendingProductsCards() {
   const [CategoriesData, setCategoriesData] = useState([]);
   const [AllProducts, setAllProducts] = useState([]);
@@ -24,6 +28,7 @@ function TrendingProductsCards() {
     async function getGrocery() {
       const data = await getProductsByCategory("groceries");
      const filtereddatagroceries=data.filter((e)=>e.rating>=3.5)
+      // console.log(filtereddatagroceries);
       setGrocery(filtereddatagroceries);
       setisloading(false);
     }

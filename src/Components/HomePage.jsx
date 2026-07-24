@@ -3,6 +3,10 @@ import Navbar from "./Navbar";
 import "../CSS/Homepage.css";
 import HeroSection from "./HeroSection";
 import HomepagCategories from "./HomepagCategories";
+import TrendingProductsCards from "./TrendingProductsCards";
+import Skeleton from 'react-loading-skeleton'
+import FAQ from "./FAQ";
+import Footer from "./Footer";
 const HomePage = () => {
   return (
     <>
@@ -10,7 +14,10 @@ const HomePage = () => {
       <div className="HomePage">
         <HeroSection/>
       </div>
-      <HomepagCategories/>
+      {/* <HomepagCategories/> */}
+      <TrendingProductsCards/>
+      <FAQ/>
+      <Footer/>
     </>
   );
 };

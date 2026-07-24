@@ -1,0 +1,133 @@
+.TrendingCards {
+  background-color: var(--bg-categoriecard);
+  border: 1px solid #fbfbfb;
+  box-shadow: 0px 5px 22px rgba(0, 0, 0, 0.04);
+  border-radius: 16px;
+  /* text-align: center; */
+  padding: 40px;
+  margin-block-end: 30px;
+  transition:
+    box-shadow 0.3s ease-out,
+    transform 0.3s ease-out;
+  width: 232px;
+  @media screen and (width<=1010px) {
+    width: 40%;
+  }
+  @media screen and (width<=950px) {
+    /* flex-wrap: wrap; */
+    width: 30%;
+    /* padding: 60px 30px; */
+  }
+  @media screen and (width<=768px) {
+    /* flex-wrap: wrap; */
+      /* padding:  60px; */
+    width: 100%;
+  }
+  @media screen and (width<=690px) {
+    width: 100%;
+  }
+}
+.trend{
+  display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 180px;
+}
+.TrendingCards:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+}
+.TrendingCards img {
+  width: 100%;
+  /* padding: 30px; */
+  border-radius: 15px;
+  vertical-align: middle;
+  /* padding-inline: 60px; */
+}
+
+.TrendingCards h1 {
+  /* font-weight: 00; */
+  padding-block-start: 10px;
+  /* margin-block-start:30px ; */
+}
+#TrendingCards__Name {
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 27px;
+  letter-spacing: 0.02em;
+  text-transform: capitalize;
+  margin-top: 20px;
+  padding: 0px;
+  color:var(--blackcolor);
+  text-align: left;
+
+}
+#TrendingCards_Price{
+  text-align: left;
+  margin: 0;
+  padding: 0;
+  color: var(--blackcolor);
+
+}
+.TrendingCards p{
+  text-align: left;
+  margin: 0;
+  padding: 0;
+  color: var(--blackcolor);
+}
+
+.TrendingCards__Hearts{
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 997;
+  padding: 10px;
+  background-color: var(--icon--bg);
+  border-radius: 25px;
+  display:flex;
+}
+.TrendingCards_images{
+  
+}
+.TreandingCards__Heartandimage{
+position: relative;
+background-color: var(--card-center);
+border-radius: 30px;
+/* width: 50%; */
+}
+.TrendingCards__Ratingandprice{
+  display: flex;
+  justify-content: space-between;
+      margin-block-start: 10px;
+}
+#TrendingCards__rating{
+  margin: 0;
+  /* padding-block-start: -2px; */
+  font-size: 21px;
+}
+.TrendingCards__Starandrating{
+  display: flex;
+  align-content: center;
+  gap: 5px;
+  padding-block-start: 9px;
+}
+.TrendingCards__Starandrating svg{
+  padding-block-start:2.5px;
+}
+#TrendingCards__AddtoCart{
+  padding:5px 8px;
+  font-size: 20px;
+  background-color: var(--button-bg);
+  border: 2px solid var(--button-bg);
+  color: var(--button-color);
+  border-radius: 10px;
+  margin-block-start: 10px;
+}
+.TrendingCards__Count{
+  padding-block-start: 10px;
+  display: flex;
+  gap: 5px;
+}
+.TrendingCards__Count--increase,.TrendingCards__Count--decrease{
+  padding-inline: 5px;
+}

@@ -1,13 +1,13 @@
 import React from 'react'
 import "../CSS/CategoriesCard.css"
-const CategoriesCard = ({name,image}) => {
+import Skeleton from 'react-loading-skeleton'
+const CategoriesCard = ({name,image,click}) => {
   return (
     <>
-    <div className='CategoriesCard'>
+    <div className='CategoriesCard' onClick={click}>
       <img src={image} alt=""/>
-      <h1>{name}</h1>
+      <h1 id='CategoriesCard__Name'>{ name || <Skeleton/>}</h1>
     </div>
-   
     </>
   )
 }
