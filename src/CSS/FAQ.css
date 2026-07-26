@@ -5,20 +5,32 @@
     /* border-bottom: 1px solid black; */
 }
 .faq-section{
-    margin: 15px;
+    /* margin: 15px;
     margin-block: 90px;
     margin-block-end: 140px;
-
+    margin-inline-start: 140px; */
     /* margin-block-end: 20px; */
-    display: flex;
-    flex-direction: column;
+    /* display: flex;
+    flex-direction: column; */
     /* justify-content: center;
     align-items: center; */
     /* padding-inline-end:30px ; */
-     font-size: 20px;
+     /* font-size: 25px;
      @media screen and (width <= 968px){
         font-size: 20px;
-     }
+     } */
+    /* display: grid; */
+    /* grid-template-columns: repeat(auto-fit,minma); */
+    /* margin-block-start: 60px;
+    margin-block-end: 80px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center; */
+    margin-block-end: 90px;
+    margin-block-start: 60px;
+    margin-inline: 20px;
+    
 }
 
 .faq-question{
@@ -42,11 +54,67 @@
 .faq__questionandicon button{
     font-size: 20px;
     border: transparent;
-    color: var(--h1-color);
+    color: var(--blackcolor);
      @media screen and (width <= 968px){
         font-size: 20px;
      }
 }
 .faq-answer{
     padding-block-end:10px;
+}
+.faq-section{
+    /* display: flex;
+    flex-direction: column; */
+    /* justify-content: center; */
+    /* align-items: center; */
+    /* padding-inline: 100px; */
+}
+.faq__container{
+    display: flex;
+    justify-content: center;
+}
+.faq__container--RightSide{
+    /* width: 40%; */
+}
+.faq__container--leftside{
+    width: 40%;
+    padding-block-start: 35px;
+    @media screen and (width <= 900px){
+        width: 80%;
+    }
+    @media screen and (width <= 768px){
+        width: 100%;
+        
+    }
+}
+.faq-title{
+    margin-block-end: 40px;
+    font-weight: 700;
+    @media screen and(width <= 960px){
+        font-size: 13px;
+    }
+}
+.faq__Questionandanswer{
+
+    background-color: var(--bg-categoriecard);
+    border: 1px solid #fbfbfb;
+    box-shadow: 0px 5px 22px rgba(0, 0, 0, 0.04);
+    border-radius: 16px;
+    padding-block: 8px;
+    padding-inline: 8px;
+    margin-block-end: 15px;
+    color: var(--blackcolor);
+    /* display: flex;
+    justify-content: space-between; */
+    /* text-align: center; */
+    /* width: 232px; */
+}
+.faq__questionandicon{
+    display: flex;
+    justify-content: space-between;
+}
+.faq__container--RightSide{
+    @media screen and (width <= 900px) {
+        display: none;
+    }
 }

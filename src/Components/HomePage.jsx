@@ -6,7 +6,7 @@ import HeroSection from "./HeroSection";
 import HomepagCategories from "./HomepageCategories";
 import TrendingProductsCards from "./TrendingProductsCards";
 import Skeleton from 'react-loading-skeleton'
-import FAQ from "./FAQ";
+import FAQ from "./Faq";
 import Footer from "./Footer";
 const HomePage = () => {
   return (

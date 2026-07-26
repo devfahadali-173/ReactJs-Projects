@@ -57,7 +57,7 @@ function Footer() {
         <div class="Footer__mainContainer--Section">
           <h3>Subscribe Us</h3>
           <p>Subscribe to our letter to get updates about our grand offers.</p>
-          <input type="text"/>
+          <input type="text" placeholder="Email Adress"/>
           <button>Subscribe Us</button>
         </div>
       </div>
