@@ -54,7 +54,7 @@ function Footer() {
           <p>Cookie Guideline</p>
           <p>Dilevery Information</p>
         </div>
-        <div class="Footer__mainContainer--Section">
+        <div class="Footer__mainContainer--Section Footer__SubscribeSection">
           <h3>Subscribe Us</h3>
           <p>Subscribe to our letter to get updates about our grand offers.</p>
           <input type="text" placeholder="Email Adress"/>

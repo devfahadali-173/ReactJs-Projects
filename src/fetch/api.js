@@ -9,10 +9,10 @@ export async function getProductsByCategory(slug) {
 }
 export async function fetchAllCategories() {
     const urls = [
-        "https://dummyjson.com/products/category/beauty?limit=3",
-        "https://dummyjson.com/products/category/groceries?limit=3",
-        "https://dummyjson.com/products/category/laptops?limit=3",
-        "https://dummyjson.com/products/category/tablets?limit=3"
+        "https://dummyjson.com/products/category/beauty",
+        "https://dummyjson.com/products/category/groceries",
+        "https://dummyjson.com/products/category/laptops",
+        "https://dummyjson.com/products/category/tablets"
     ];
 
     try {

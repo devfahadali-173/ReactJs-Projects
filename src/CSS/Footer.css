@@ -2,6 +2,8 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   padding-inline: 15px;
+  background-color: var(--bg-input);
+  padding-block-start: 30px;
 }
 .Footer__mainContainer--Section p {
   margin: 0;
@@ -37,8 +39,9 @@
   padding-block: 8px;
   background-color: var(--bg-input);
   border-radius: 15px;
-  border: 2px solid var(--bg-input);
-  margin-block-start: 4px;
+  border: 2px solid var(--blackcolor);
+  margin-block: 10px;
+
 }
 .Footer__mainContainer--Section button{
     padding: 5px 8px;

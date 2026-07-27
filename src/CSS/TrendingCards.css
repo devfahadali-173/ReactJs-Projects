@@ -3,7 +3,6 @@
   border: 1px solid #fbfbfb;
   box-shadow: 0px 5px 22px rgba(0, 0, 0, 0.04);
   border-radius: 16px;
-  /* text-align: center; */
   padding: 40px;
   margin-block-end: 30px;
   transition:
@@ -14,13 +13,9 @@
     width: 40%;
   }
   @media screen and (width<=950px) {
-    /* flex-wrap: wrap; */
     width: 30%;
-    /* padding: 60px 30px; */
   }
   @media screen and (width<=768px) {
-    /* flex-wrap: wrap; */
-      /* padding:  60px; */
     width: 100%;
   }
   @media screen and (width<=690px) {

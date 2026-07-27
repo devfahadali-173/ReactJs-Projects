@@ -17,10 +17,9 @@
   font-size: 20px;
   font-weight: 300;
   color: var(--h1-color);
-   /* padding-block-end: 5px; */
+  /* padding-block-end: 5px; */
 }
 .Products--button.active {
- 
   border-bottom: 3px solid var(--border-bg);
 }
 .Products__Cards {
@@ -34,5 +33,30 @@
     flex-wrap: wrap;
     justify-content: space-evenly;
   }
-  
+}
+
+.TrendingProducts_pagination {
+  display: flex;
+  gap: 20px;
+  /* justify-content: center; */
+  align-items: center;
+}
+.TrendingProducts_pagination p {
+  /* display: flex; */
+  margin: 0;
+  padding: 0;
+  font-size: 20px;
+}
+.TrendingProducts_pagination button {
+  padding: 8px 12px;
+  font-size: 20px;
+  background-color: var(--button-bg);
+  border: 2px solid var(--button-bg);
+  color: var(--button-color);
+  border-radius: 10px;
+}
+.TrendingProducts_pagination{
+    display: flex;
+    justify-content: center;
+    
 }
