@@ -34,16 +34,12 @@
 }
 .TrendingCards img {
   width: 100%;
-  /* padding: 30px; */
   border-radius: 15px;
   vertical-align: middle;
-  /* padding-inline: 60px; */
 }
 
 .TrendingCards h1 {
-  /* font-weight: 00; */
   padding-block-start: 10px;
-  /* margin-block-start:30px ; */
 }
 #TrendingCards__Name {
   font-weight: 600;
@@ -81,14 +77,10 @@
   border-radius: 25px;
   display:flex;
 }
-.TrendingCards_images{
-  
-}
 .TreandingCards__Heartandimage{
 position: relative;
 background-color: var(--card-center);
 border-radius: 30px;
-/* width: 50%; */
 }
 .TrendingCards__Ratingandprice{
   display: flex;
@@ -97,7 +89,6 @@ border-radius: 30px;
 }
 #TrendingCards__rating{
   margin: 0;
-  /* padding-block-start: -2px; */
   font-size: 21px;
 }
 .TrendingCards__Starandrating{

@@ -9,17 +9,15 @@ const ProductPage = () => {
   const [Products, setProducts] = useState([]);
   const { slug } = useParams();
   const [isloading, setIsLoading] = useState(true);
-    const loadingSlots =Array(8).fill(0);
+const loadingSlots = Array.from({ length: 8 }, (_, index) => index + 1);
 
   useEffect(() => {
     async function getProducts() {
       const data = await getProductsByCategory(slug);
       setProducts(data);
-      console.log(data);
       setIsLoading(false);
     }
     getProducts();
-    console.log(Products);
   }, []);
   return (
     <>
@@ -29,7 +27,7 @@ const ProductPage = () => {
         <div class="Products__Cards">
           {isloading
             ? loadingSlots.map((e) => (
-                <TrendingCards key={e.id} image="" name="" price="" rating="" />
+                <TrendingCards key={e} image="" name="" price="" rating="" />
               ))
             : Products.map((e) => (
                 <TrendingCards

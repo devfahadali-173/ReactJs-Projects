@@ -17,7 +17,6 @@
   font-size: 20px;
   font-weight: 300;
   color: var(--h1-color);
-  /* padding-block-end: 5px; */
 }
 .Products--button.active {
   border-bottom: 3px solid var(--border-bg);
@@ -38,11 +37,9 @@
 .TrendingProducts_pagination {
   display: flex;
   gap: 20px;
-  /* justify-content: center; */
   align-items: center;
 }
 .TrendingProducts_pagination p {
-  /* display: flex; */
   margin: 0;
   padding: 0;
   font-size: 20px;

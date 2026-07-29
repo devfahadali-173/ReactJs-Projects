@@ -25,11 +25,9 @@ function Navbar() {
       document.documentElement.removeAttribute("data-theme");
     }
   }, [isDarkMode]);
-  function search(d) {
-    let data = searchhandle(d, setSearchData);
-    console.log("Data in  main:", data);
+  function search(item) {
+    let data = searchhandle(item, setSearchData);
   }
-  console.log("SearchData", SearchData);
   return (
     <>
       <div className="Navbar">
@@ -42,7 +40,7 @@ function Navbar() {
         </div>
 
         <div className="Navbar__Pages Navbar_SearchBaranddata">
-          <div class="Navbar_Searchbar">
+          <div className="Navbar_Searchbar">
             <input
               type="text"
               name=""
@@ -54,22 +52,24 @@ function Navbar() {
                 (setSearchBar(value), search(value));
               }}
             />
-            <div className="AllData">
+            <div className="Navbar__SearchDataContainer">
             {SearchData &&
              
               SearchData.map((item) => {
                const urlSlug = item.title.toLowerCase().replaceAll(" ", "-");
                 return (
                   <div className="Navbar_SearchData" key={item.id} onClick={() => {
-                    navigate(`/productinfo/${urlSlug}`)
+                    return(
+                    navigate(`/productinfo/${urlSlug}`),
+                     setSearchBar(""),
+                     setSearchData([])
+                    )
                   }}>
                     <img src={item?.images} alt="" />
                     <p>{item.title}</p>
                   </div>
                 );
-              })
-              // </div>
-              
+              })              
             }
           </div>
           </div>
@@ -84,10 +84,10 @@ function Navbar() {
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="lucide lucide-house-icon lucide-house"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="lucide lucide-house-icon lucide-house"
             >
               <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
               <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
@@ -104,10 +104,10 @@ function Navbar() {
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="lucide lucide-user-round-icon lucide-user-round"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="lucide lucide-user-round-icon lucide-user-round"
             >
               <circle cx="12" cy="8" r="5" />
               <path d="M20 21a8 8 0 0 0-16 0" />
@@ -124,10 +124,10 @@ function Navbar() {
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="lucide lucide-heart-icon lucide-heart"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="lucide lucide-heart-icon lucide-heart"
             >
               <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
             </svg>
@@ -143,10 +143,10 @@ function Navbar() {
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="lucide lucide-shopping-cart-icon lucide-shopping-cart"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="lucide lucide-shopping-cart-icon lucide-shopping-cart"
             >
               <circle cx="8" cy="21" r="1" />
               <circle cx="19" cy="21" r="1" />
@@ -166,10 +166,10 @@ function Navbar() {
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="lucide lucide-search-icon lucide-search"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="lucide lucide-search-icon lucide-search"
             >
               <path d="m21 21-4.34-4.34" />
               <circle cx="11" cy="11" r="8" />
@@ -177,7 +177,6 @@ function Navbar() {
           </div>
           <div
             className="Navbar__icons Navbar__DarkMode "
-            // onClick={() => setSearchBarShow(true)}
             onClick={() => setIsDarkMode(!isDarkMode)}
           >
             <svg
@@ -187,10 +186,10 @@ function Navbar() {
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="lucide lucide-moon-icon lucide-moon"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="lucide lucide-moon-icon lucide-moon"
             >
               {isDarkMode ? (
                 <>
@@ -218,10 +217,10 @@ function Navbar() {
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-x-icon lucide-x"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="lucide lucide-x-icon lucide-x"
               >
                 <path d="M18 6 6 18" />
                 <path d="m6 6 12 12" />
@@ -245,10 +244,10 @@ function Navbar() {
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-x-icon lucide-x"
+                strokeWidth="2"
+                strokeLinecap="round"
+               strokeLinejoin="round"
+                className="lucide lucide-x-icon lucide-x"
               >
                 <path d="M18 6 6 18" />
                 <path d="m6 6 12 12" />
@@ -272,10 +271,10 @@ function Navbar() {
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-x-icon lucide-x"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="lucide lucide-x-icon lucide-x"
               >
                 <path d="M18 6 6 18" />
                 <path d="m6 6 12 12" />
@@ -301,10 +300,10 @@ function Navbar() {
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-x-icon lucide-x"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="lucide lucide-x-icon lucide-x"
               >
                 <path d="M18 6 6 18" />
                 <path d="m6 6 12 12" />
@@ -333,7 +332,6 @@ function Navbar() {
             );
           })}
 
-          {/* <Button name="Search" /> */}
         </div>
       </div>
     </>

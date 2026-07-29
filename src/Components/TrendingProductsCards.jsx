@@ -16,10 +16,8 @@ function TrendingProductsCards() {
     const data = await fetchAllCategories();
     const filtereddata = data.filter((e) => e.rating >= 3);
     return filtereddata;
-    // setCategoriesData(filtereddata);
-    // setisloading(false);
   }
-  const loadingSlots = Array(8).fill(0);
+const loadingSlots = Array.from({ length: 8 }, (_, index) => index + 1);
   useEffect(() => {
     async function getGrocery() {
       const data = await getProductsByCategory("groceries");
@@ -33,7 +31,6 @@ function TrendingProductsCards() {
       setLaptop(filtereddatalaptop);
       setisloading(false);
     }
-    // getProductsData();
     getGrocery();
     getLaptop();
   }, []);
@@ -86,7 +83,7 @@ function TrendingProductsCards() {
               {isLoading
                 ? loadingSlots.map((e) => (
                     <TrendingCards
-                      key={e.id}
+                      key={e}
                       image=""
                       name=""
                       price=""
@@ -130,7 +127,7 @@ function TrendingProductsCards() {
             {isloading
               ? loadingSlots.map((e) => (
                   <TrendingCards
-                    key={e.id}
+                    key={e}
                     image=""
                     name=""
                     price=""
@@ -153,7 +150,7 @@ function TrendingProductsCards() {
             {isloading
               ? loadingSlots.map((e) => (
                   <TrendingCards
-                    key={e.id}
+                    key={e}
                     image=""
                     name=""
                     price=""

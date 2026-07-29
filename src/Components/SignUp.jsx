@@ -15,8 +15,6 @@ function SignUp() {
   const passswordLowerLetter=/[a-z]/.test(password);
   const passwordnumericcheck=/[0-9]/.test(password);
   const passwordlengthcheck=password.length;
-  // const chk=passwordrules;
-  // console.log("Chk",chk);
   function validatedata() {
     const emailRegex = /^[a-zA-Z0-9._%+-]+@gmail.com$/;
     const emailtest = emailRegex.test(email);
@@ -30,23 +28,18 @@ function SignUp() {
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$/;
 
     const passwordtest = strongPasswordRegex.test(password);
-    // console.log(passwordtest);
-    // console.log(password);
     if (!passwordtest) {
       toast.error("Your password is not according to the syntax or too short");
       return;
     } else {
       toast.success("Your password is Correct!");
     }
-    console.log(password);
-    console.log(reenterPassword);
     const samepassword = password === reenterPassword;
     if (!samepassword) {
       toast.error(
         "Your Password and Again Re-Entered Password doesn't not match ",
       );
     }
-    console.log(samepassword);
     if (emailtest && passwordtest && samepassword) {
       localStorage.setItem("Email",email);
       localStorage.setItem("Passowrd",password)

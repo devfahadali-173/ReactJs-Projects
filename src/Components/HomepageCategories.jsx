@@ -40,7 +40,6 @@ function HomepagCategories() {
         <h1>Categories</h1>
         <div class="Categories__Card">
           {CategoriesData.map((e) => (
-            // console.log(e.slug),
             <CategoriesCard
               key={e.id}
               image={e?.image}

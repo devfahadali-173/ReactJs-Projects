@@ -8,21 +8,6 @@
   transition:
     box-shadow 0.3s ease-out,
     transform 0.3s ease-out;
-  /* width: 235px;
-  @media screen and (width<=1000px) {
-    width: 40%;
-  }
-  @media screen and (width<=950px) {
-    width: 40%;
-    padding: 60px 30px;
-  }
-  @media screen and (width<=768px) {
-    width: 30%;
-      padding:  60px;
-  }
-  @media screen and (width<=690px) {
-    width: 100%;
-  } */
 }
 .CategoriesCard:hover {
   transform: translateY(-5px);

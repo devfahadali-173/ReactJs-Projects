@@ -1,126 +1,75 @@
-.faq-container{
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    /* border-bottom: 1px solid black; */
+.faq-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
-.faq-section{
-    /* margin: 15px;
-    margin-block: 90px;
-    margin-block-end: 140px;
-    margin-inline-start: 140px; */
-    /* margin-block-end: 20px; */
-    /* display: flex;
-    flex-direction: column; */
-    /* justify-content: center;
-    align-items: center; */
-    /* padding-inline-end:30px ; */
-     /* font-size: 25px;
-     @media screen and (width <= 968px){
-        font-size: 20px;
-     } */
-    /* display: grid; */
-    /* grid-template-columns: repeat(auto-fit,minma); */
-    /* margin-block-start: 60px;
-    margin-block-end: 80px;
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    align-items: center; */
-    margin-block-end: 90px;
-    margin-block-start: 60px;
-    margin-inline: 20px;
-    
+.faq-section {
+  margin-block-end: 90px;
+  margin-block-start: 60px;
+  margin-inline: 20px;
 }
 
-.faq-question{
-    /* border: 2px solid white; */
-    background-color: transparent;
-    
-    /* padding-inline-end: 130px; */
+.faq-question {
+  background-color: transparent;
 }
-.faq__questionandicon{
-    /* margin-block-start: 10px; */
-    display: flex;
-    justify-content: space-between;
-    /* padding-inline-end: 10px; */
-        padding-block: 25px;
-        font-weight: 600;
-    /* border: 2px solid black; */
+.faq__questionandicon {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 25px;
+  font-weight: 600;
 }
-.faq-container--data{
-    border-bottom: 1px solid var(--h1-color);
-    
+.faq-container--data {
+  border-bottom: 1px solid var(--h1-color);
 }
-.faq__questionandicon button{
+.faq__questionandicon button {
+  font-size: 20px;
+  border: transparent;
+  color: var(--blackcolor);
+  @media screen and (width <= 968px) {
     font-size: 20px;
-    border: transparent;
-    color: var(--blackcolor);
-     @media screen and (width <= 968px){
-        font-size: 20px;
-     }
+  }
 }
-.faq-answer{
-    padding-block-end:10px;
+.faq-answer {
+  padding-block-end: 10px;
 }
-.faq-section{
-    /* display: flex;
-    flex-direction: column; */
-    /* justify-content: center; */
-    /* align-items: center; */
-    /* padding-inline: 100px; */
-}
-.faq__container{
-    display: flex;
-    justify-content: center;
-}
-.faq__container--RightSide{
-    /* width: 40%; */
-}
-.faq__container--leftside{
-    width: 40%;
-    padding-block-start: 35px;
-    @media screen and (width <= 900px){
-        width: 80%;
-    }
-    @media screen and (width <= 768px){
-        width: 100%;
-        
-    }
-}
-.faq-title{
-    margin-block-end: 40px;
-    font-weight: 700;
-    @media screen and(width <= 960px){
-        font-size: 13px;
-    }
-}
-.faq__Questionandanswer{
 
-       background-color: var(--bg-categoriecard);
-    border: 1px solid #fbfbfb;
-    box-shadow: 0px 5px 22px rgba(0, 0, 0, 0.04);
-    border-radius: 16px;
-    /* padding-block: 8px; */
-    padding-inline: 13px;
-    margin-block: 15px;
-    color: var(--blackcolor);
-    /* display: flex;
-    justify-content: space-between; */
-    /* text-align: center; */
-    /* width: 232px; */
+.faq__container {
+  display: flex;
+  justify-content: center;
 }
-.faq__questionandicon{
-    display: flex;
-    justify-content: space-between;
+
+.faq__container--leftside {
+  width: 40%;
+  padding-block-start: 35px;
+  @media screen and (width <= 900px) {
+    width: 80%;
+  }
+  @media screen and (width <= 768px) {
+    width: 100%;
+  }
 }
-.faq__container--RightSide{
-    @media screen and (width <= 900px) {
-        display: none;
-    }
+.faq-title {
+  margin-block-end: 40px;
+  font-weight: 700;
+  @media screen and(width <= 960px) {
+    font-size: 13px;
+  }
 }
-/* .Footer__SubscribeSection{
-    display: flex;
-    flex-direction: column;
-    gap:5px;
-} */
+.faq__Questionandanswer {
+  background-color: var(--bg-categoriecard);
+  border: 1px solid #fbfbfb;
+  box-shadow: 0px 5px 22px rgba(0, 0, 0, 0.04);
+  border-radius: 16px;
+  padding-inline: 13px;
+  margin-block: 15px;
+  color: var(--blackcolor);
+}
+.faq__questionandicon {
+  display: flex;
+  justify-content: space-between;
+}
+.faq__container--RightSide {
+  @media screen and (width <= 900px) {
+    display: none;
+  }
+}

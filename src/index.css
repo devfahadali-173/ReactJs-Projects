@@ -14,7 +14,8 @@
   --fontfamily: "Poppins", sans-serif;
   --blackcolor:black;
   --card-center:#f9f9f9fc;
-  --border-bg:#f9c454
+  --border-bg:#f9c454;
+  --li-color:green;
 }
 [data-theme="dark"] {
   --button-bg: #f9c454;

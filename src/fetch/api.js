@@ -25,7 +25,6 @@ export async function fetchAllCategories() {
 }
 let timer;
 export function searchhandle(item, setdata) {
-    console.log("SearchHandle", item);
     clearTimeout(timer);
     timer = setTimeout(async () => {
         let data = await SearchbarSearch(item)
@@ -37,7 +36,6 @@ export async function SearchbarSearch(items) {
         `https://dummyjson.com/products`,
     );
     let data = await response.json();
-    console.log("data is", data)
     const filtering = items !== ""?data.products.filter((item) => item.title.toLowerCase().startsWith(items.toLowerCase())):[];
     return filtering;
 
