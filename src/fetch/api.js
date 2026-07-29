@@ -2,9 +2,7 @@ export async function getProductsByCategory(slug) {
     let response = await fetch(
         `https://dummyjson.com/products/category/${slug}?limit=12`,
     );
-    console.log(slug);
     let data = await response.json();
-    console.log(data.products);
     return data.products;
 }
 export async function fetchAllCategories() {
@@ -25,4 +23,22 @@ export async function fetchAllCategories() {
         console.log(error);
     }
 }
+let timer;
+export function searchhandle(item, setdata) {
+    console.log("SearchHandle", item);
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+        let data = await SearchbarSearch(item)
+        setdata(data);
+    }, 5000)
+}
+export async function SearchbarSearch(items) {
+    let response = await fetch(
+        `https://dummyjson.com/products`,
+    );
+    let data = await response.json();
+    console.log("data is", data)
+    const filtering = items !== ""?data.products.filter((item) => item.title.toLowerCase().startsWith(items.toLowerCase())):[];
+    return filtering;
 
+}

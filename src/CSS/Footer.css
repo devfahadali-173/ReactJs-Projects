@@ -34,7 +34,7 @@
 
 .Footer__mainContainer--Section input {
   padding-inline-start: 20px;
-  /* width: 90%; */
+  width: 90%;
   font-size: larger;
   padding-block: 8px;
   background-color: var(--bg-input);

@@ -1,18 +1,21 @@
 import React, { useState } from "react";
 import "../CSS/Navbar.css";
 import Button from "./Button";
-// import logo from "../../public/freshmart_logo_preview.png";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { searchhandle } from "../fetch/Api";
 function Navbar() {
   const [profileNavbar, setProfileNavbar] = useState(false);
   const [SearchBarShow, setSearchBarShow] = useState(false);
   const [FavouritesShow, setFavouriteShow] = useState(false);
+  const [SearchBar, setSearchBar] = useState("");
+  const [SearchData, setSearchData] = useState([]);
   const [CartShow, setCartShow] = useState(false);
   const navigate = useNavigate();
   const [isDarkMode, setIsDarkMode] = useState(() => {
     return localStorage.getItem("darkmode") === "true";
   });
+
   useEffect(() => {
     if (isDarkMode) {
       localStorage.setItem("darkmode", "true");
@@ -22,22 +25,53 @@ function Navbar() {
       document.documentElement.removeAttribute("data-theme");
     }
   }, [isDarkMode]);
+  function search(d) {
+    let data = searchhandle(d, setSearchData);
+    console.log("Data in  main:", data);
+  }
+  console.log("SearchData", SearchData);
   return (
     <>
       <div className="Navbar">
         <div className="Navbar__Logo">
-         
-          <img src="/src\assets\freshmart_logo_preview.png" alt="" loading="lazy" />
+          <img
+            src="/src\assets\freshmart_logo_preview.png"
+            alt=""
+            loading="lazy"
+          />
         </div>
 
-        <div className="Navbar__Pages">
+        <div className="Navbar__Pages Navbar_SearchBaranddata">
           <div class="Navbar_Searchbar">
             <input
               type="text"
               name=""
               id="input__SearchBar"
+              value={SearchBar}
               placeholder="Enter the Product name"
+              onChange={(e) => {
+                const value = e.target.value;
+                (setSearchBar(value), search(value));
+              }}
             />
+            <div className="AllData">
+            {SearchData &&
+             
+              SearchData.map((item) => {
+               const urlSlug = item.title.toLowerCase().replaceAll(" ", "-");
+                return (
+                  <div className="Navbar_SearchData" key={item.id} onClick={() => {
+                    navigate(`/productinfo/${urlSlug}`)
+                  }}>
+                    <img src={item?.images} alt="" />
+                    <p>{item.title}</p>
+                  </div>
+                );
+              })
+              // </div>
+              
+            }
+          </div>
           </div>
           <div
             className="Navbar__icons Navbar__Home"
@@ -121,7 +155,9 @@ function Navbar() {
           </div>
           <div
             className="Navbar__icons Navbar__Search"
-            onClick={() => setSearchBarShow(true)}
+            onClick={() => {
+              (setSearchBarShow(true), setSearchBar([]), setSearchData([]));
+            }}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -253,7 +289,9 @@ function Navbar() {
         >
           <div
             className="navbar__closingNavbarIcon navbar_closingicon"
-            onClick={() => setSearchBarShow(false)}
+            onClick={() => {
+              (setSearchBarShow(false), setSearchBar([]), setSearchData([]));
+            }}
           >
             <a className="header__navLink">
               <svg
@@ -276,9 +314,26 @@ function Navbar() {
 
           <h2>Search</h2>
 
-          <input type="text" />
+          <input
+            type="text"
+            value={SearchBar}
+            placeholder="Enter the Product name"
+            onChange={(e) => {
+              const value = e.target.value;
+              (setSearchBar(value), search(value));
+            }}
+          />
 
-          <Button name="Search" />
+          {SearchData.map((item) => {
+            return (
+              <div className="navbar__mobileView--SearchData" key={item.id} onClick={() => navigate(`/productinfo/${item.id}`)}>
+                <img src={item?.images} alt="" />
+                <p>{item.title}</p>
+              </div>
+            );
+          })}
+
+          {/* <Button name="Search" /> */}
         </div>
       </div>
     </>

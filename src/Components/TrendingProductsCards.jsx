@@ -3,16 +3,9 @@ import { useEffect } from "react";
 import { useState } from "react";
 import "../CSS/TrendingProductsCards.css";
 import TrendingCards from "./TrendingCards";
-import { useQuery } from "@tanstack/react-query";
-// import { fetchAllCategories } from "../Fetch/Api.js";
-// import { fetchAllCategories } from "..fetch/Api.js";
-// import { getProductsByCategory } from "../fetch/Api.js";
-// import { getprodectsbyslug } from "../Fetch/Api.js";
-// import { getprodectsbyslug } from "../Fetch/Api.js";
-// import { getProductsByCategory } from "../Fetch/Api.js";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { fetchAllCategories, getProductsByCategory } from "../fetch/Api.js";
 function TrendingProductsCards() {
-  // const [CategoriesData, setCategoriesData] = useState([]);
   const [AllProducts, setAllProducts] = useState([]);
   const [Grocery, setGrocery] = useState([]);
   const [Laptop, setLaptop] = useState([]);
@@ -31,7 +24,6 @@ function TrendingProductsCards() {
     async function getGrocery() {
       const data = await getProductsByCategory("groceries");
       const filtereddatagroceries = data.filter((e) => e.rating >= 3);
-      console.log(filtereddatagroceries);
       setGrocery(filtereddatagroceries);
       setisloading(false);
     }
@@ -48,8 +40,8 @@ function TrendingProductsCards() {
   const { data: CategoriesData, isLoading } = useQuery({
     queryKey: ["Categories"],
     queryFn: getProductsData,
+    placeholderData:keepPreviousData
   });
-  console.log("CategoriesData", CategoriesData);
   const postperpage = 12;
   const totalpages = Math.ceil(CategoriesData?.length / postperpage);
   const start = currentpage * postperpage;

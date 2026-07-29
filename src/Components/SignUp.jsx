@@ -38,8 +38,8 @@ function SignUp() {
     } else {
       toast.success("Your password is Correct!");
     }
-    // console.log(password);
-    // console.log(reenterPassword);
+    console.log(password);
+    console.log(reenterPassword);
     const samepassword = password === reenterPassword;
     if (!samepassword) {
       toast.error(
