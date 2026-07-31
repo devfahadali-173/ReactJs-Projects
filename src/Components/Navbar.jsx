@@ -4,6 +4,7 @@ import Button from "./Button";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { searchhandle } from "../fetch/Api";
+import FavouriteProducts from "./FavouriteProducts";
 function Navbar() {
   const [profileNavbar, setProfileNavbar] = useState(false);
   const [SearchBarShow, setSearchBarShow] = useState(false);
@@ -36,6 +37,7 @@ function Navbar() {
             src="/src\assets\freshmart_logo_preview.png"
             alt=""
             loading="lazy"
+            onClick={()=>navigate("/")}
           />
         </div>
 
@@ -52,26 +54,35 @@ function Navbar() {
                 (setSearchBar(value), search(value));
               }}
             />
-            <div className="Navbar__SearchDataContainer">
-            {SearchData &&
-             
-              SearchData.map((item) => {
-               const urlSlug = item.title.toLowerCase().replaceAll(" ", "-");
-                return (
-                  <div className="Navbar_SearchData" key={item.id} onClick={() => {
-                    return(
-                    navigate(`/productinfo/${urlSlug}`),
-                     setSearchBar(""),
-                     setSearchData([])
-                    )
-                  }}>
-                    <img src={item?.images} alt="" />
-                    <p>{item.title}</p>
-                  </div>
-                );
-              })              
-            }
-          </div>
+            {SearchData.length > 0 && (
+              <div className="Navbar__SearchDataContainer">
+                {SearchData &&
+                  SearchData.map((item) => {
+                    const urlSlug = item.title
+                      .toLowerCase()
+                      .replaceAll(" ", "-");
+                    return (
+                      <div
+                        className="Navbar_SearchData"
+                        key={item.id}
+                        onClick={() => {
+                          return (
+                            localStorage.setItem("ProductId", item.id),
+                            navigate(
+                              `/productinfo/${item.category}/${urlSlug}`,
+                            ),
+                            setSearchBar(""),
+                            setSearchData([])
+                          );
+                        }}
+                      >
+                        <img src={item?.images[0]} alt="" />
+                        <p>{item.title}</p>
+                      </div>
+                    );
+                  })}
+              </div>
+            )}
           </div>
           <div
             className="Navbar__icons Navbar__Home"
@@ -246,7 +257,7 @@ function Navbar() {
                 stroke="currentColor"
                 strokeWidth="2"
                 strokeLinecap="round"
-               strokeLinejoin="round"
+                strokeLinejoin="round"
                 className="lucide lucide-x-icon lucide-x"
               >
                 <path d="M18 6 6 18" />
@@ -255,6 +266,7 @@ function Navbar() {
             </a>
           </div>
           <h1 className="Favourite__heading">Favourite</h1>
+          <FavouriteProducts/>
         </div>
         <div
           className={`navbar__mobileView--Cart ${CartShow ? "is-open" : ""}`}
@@ -324,14 +336,24 @@ function Navbar() {
           />
 
           {SearchData.map((item) => {
+            const urlSlug = item.title.toLowerCase().replaceAll(" ", "-");
+
             return (
-              <div className="navbar__mobileView--SearchData" key={item.id} onClick={() => navigate(`/productinfo/${item.id}`)}>
+              <div
+                className="navbar__mobileView--SearchData"
+                key={item.id}
+                onClick={() => {
+                  (localStorage.setItem("ProductId", item.id),
+                    navigate(`/productinfo/${item.category}/${urlSlug}`),
+                    setSearchBar(""),
+                    setSearchData([]));
+                }}
+              >
                 <img src={item?.images} alt="" />
                 <p>{item.title}</p>
               </div>
             );
           })}
-
         </div>
       </div>
     </>

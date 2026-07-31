@@ -38,13 +38,12 @@ const FAQ = () => {
           <h2 className="faq-title">Frequently Asked Questions</h2>
 
           {faqData.map((item, index) => (
-            <div key={index} className="faq__Questionandanswer">
+            <div key={index} className="faq__Questionandanswer"  onClick={() => toggleFAQ(index)}>
               {" "}
               <div className="faq__questionandicon">
                 <span>{item.question}</span>
                 <button
                   className="faq-question"
-                  onClick={() => toggleFAQ(index)}
                 >
                   <span className="faq-icon">
                     {activeIndex === index ? "−" : "+"}

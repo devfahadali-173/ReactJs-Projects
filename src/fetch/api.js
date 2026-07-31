@@ -5,6 +5,7 @@ export async function getProductsByCategory(slug) {
     let data = await response.json();
     return data.products;
 }
+
 export async function fetchAllCategories() {
     const urls = [
         "https://dummyjson.com/products/category/beauty",
@@ -29,14 +30,20 @@ export function searchhandle(item, setdata) {
     timer = setTimeout(async () => {
         let data = await SearchbarSearch(item)
         setdata(data);
-    }, 5000)
+    }, 1000)
 }
 export async function SearchbarSearch(items) {
     let response = await fetch(
-        `https://dummyjson.com/products`,
+        `https://dummyjson.com/products?limit=0`,
     );
     let data = await response.json();
     const filtering = items !== ""?data.products.filter((item) => item.title.toLowerCase().startsWith(items.toLowerCase())):[];
     return filtering;
-
+}
+export async function getProductbyid(pid) {
+    let response = await fetch(
+        `https://dummyjson.com/products/${pid}`,
+    );
+    let data = await response.json();
+    return data;
 }

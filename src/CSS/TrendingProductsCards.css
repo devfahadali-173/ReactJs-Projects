@@ -22,7 +22,7 @@
   border-bottom: 3px solid var(--border-bg);
 }
 .Products__Cards {
-  margin-block-start: 20px;
+  /* margin-block-start: 20px;
   display: flex;
   margin-inline: 15px;
   justify-content: space-evenly;
@@ -31,7 +31,11 @@
   @media screen and (width <= 1000px) {
     flex-wrap: wrap;
     justify-content: space-evenly;
-  }
+  } */
+   display: grid;
+   grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+   gap: 20px;
+   padding: 25px;
 }
 
 .TrendingProducts_pagination {

@@ -1,23 +1,44 @@
 import React from "react";
 import "../CSS/TrendingCards.css";
 import Skeleton from "react-loading-skeleton";
-const TrendingCards = ({ name, image, price, rating }) => {
+import { useNavigate } from "react-router-dom";
+import { useSelector, useDispatch } from "react-redux";
+import { addorremovevalue } from "../Slice/FavouriteSlice";
+const TrendingCards = ({ id, name, image, price, rating, category }) => {
+  const navigate = useNavigate();
   const truncateText = (text) => {
     if (!text) return "";
     return text.length > 17 ? `${text.substring(0, 17)}...` : text;
   };
+  const urlSlug = name.toLowerCase().replaceAll(" ", "-");
+  const favouriteSlice = useSelector((state) => state.favourite.Favourities);
+  const chkFavouriteId = favouriteSlice.some((item)=>item.id==id);
+  const dispatch = useDispatch();
   return (
     <>
-      <div className="TrendingCards">
+      <div
+        className="TrendingCards"
+        onClick={() => {
+          return (
+            localStorage.setItem("ProductId", id),
+            navigate(`/productinfo/${category}/${urlSlug}`)
+          );
+        }}
+      >
         {image != "" ? (
           <div className="TreandingCards__Heartandimage">
-            <div className="TrendingCards__Hearts ">
+            <div
+              className="TrendingCards__Hearts "
+              onClick={(e) => {
+                return (e.stopPropagation(), dispatch(addorremovevalue({id,name,image})));
+              }}
+            >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
                 height="24"
                 viewBox="0 0 24 24"
-                fill="none"
+                fill={chkFavouriteId ? "red" : "none"}
                 stroke="currentColor"
                 stroke-width="2"
                 stroke-linecap="round"

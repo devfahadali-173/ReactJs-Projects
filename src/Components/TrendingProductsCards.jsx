@@ -93,10 +93,12 @@ const loadingSlots = Array.from({ length: 8 }, (_, index) => index + 1);
                 : CategoriesData.slice(start, end).map((e) => (
                     <TrendingCards
                       key={e.id}
+                      id={e.id}
                       image={e?.images[0]}
                       name={e.title}
                       price={e.price}
                       rating={e.rating}
+                      category={e.category}
                     />
                   ))}
               <br />
@@ -136,11 +138,13 @@ const loadingSlots = Array.from({ length: 8 }, (_, index) => index + 1);
                 ))
               : Grocery.map((e) => (
                   <TrendingCards
-                    key={e.id}
-                    image={e?.images[0]}
-                    name={e.title}
-                    price={e.price}
-                    rating={e.rating}
+                     key={e.id}
+                      id={e.id}
+                      image={e?.images[0]}
+                      name={e.title}
+                      price={e.price}
+                      rating={e.rating}
+                      category={e.category}
                   />
                 ))}
           </div>
@@ -160,10 +164,12 @@ const loadingSlots = Array.from({ length: 8 }, (_, index) => index + 1);
               : Laptop.map((e) => (
                   <TrendingCards
                     key={e.id}
-                    image={e?.images[0]}
-                    name={e.title}
-                    price={e.price}
-                    rating={e.rating}
+                      id={e.id}
+                      image={e?.images[0]}
+                      name={e.title}
+                      price={e.price}
+                      rating={e.rating}
+                      category={e.category}
                   />
                 ))}
           </div>

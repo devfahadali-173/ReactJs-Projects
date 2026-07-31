@@ -41,3 +41,13 @@ p{
 p u:hover{
  cursor: pointer;
 }
+.SignUp__Password{
+  position: relative;
+}
+.SignUp__password-toggle-btn{
+  position: absolute;
+  top: 9px;
+  right: 5px;
+  background-color: transparent;
+  border: none;
+}

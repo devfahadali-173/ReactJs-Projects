@@ -1,0 +1,99 @@
+.Productinfo__images--Otherimages{
+    display: flex;
+    gap: 20px;
+     @media screen and (width >= 968px) {
+        flex-direction: column;
+        width: 30%;
+        gap: 30px;
+    }
+}
+.Images_otherImage{
+    width: 25%;
+     @media screen and (width >= 968px) {
+       /* width: 50%; */
+       width: 100%;
+    }
+}
+.Productinfo__images--mainImage{
+    @media screen and (width >= 968px) {
+       width: 100%;
+    }
+}
+.Productinfo__Container{
+    margin-inline: 20px;
+    margin-block-end: 20px;
+    display: flex;
+    flex-direction: column;
+    @media screen and (width >= 968px) {
+      flex-direction: row;
+      gap: 20px;
+    }
+}
+.Productinfo__Container p{
+    font-size: 24px;
+}
+.Images_otherImage{
+   /* / background-color: ; */
+}
+.Productinfo_images{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    @media screen and (width >= 968px) {
+        flex-direction: row-reverse;
+        gap: 30px;
+    }
+}
+.Productinfo__metaData{
+    margin-block-start: 10px;
+    font-size: small;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.metaData__price h1{
+color: var(--button-bg);
+}
+.metaData__Description p{
+    margin: 0;
+    padding: 0;
+    line-height: 2.5rem;
+    font-weight: 500;
+}
+.metaData_others p{
+margin: 0;padding: 0;
+}
+.metaData_counter{
+    display: flex;
+    margin-block-start: 10px;
+}
+.metaData_counter p{
+    margin: 0;padding: 5px 8px;
+    
+}
+.metaData_counter button{
+    padding: 5px 8px;
+    background-color: var(--button-bg);
+    border: 2px solid var(--button-bg);
+    border-radius: 5px;
+}
+.metaData_AddtoCart button{
+    padding: 10px 15px;
+    background-color: var(--button-bg);
+    color: var(--button-color);
+    border-radius: 5px;
+    border:2px solid var(--button-bg);
+    font-size: 22px;
+}
+.metaData_others{
+    margin-block-start: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+.Productinfo__images--mainImage img{
+background-color: aliceblue;
+}
+.Images_otherImage img{
+    background-color: antiquewhite;
+}

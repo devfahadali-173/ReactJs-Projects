@@ -34,3 +34,13 @@ p{
 p u:hover{
  cursor: pointer;
 }
+.Login__Password{
+  position: relative;
+}
+.Login__password-toggle-btn{
+  position: absolute;
+  top: 9px;
+  right: 5px;
+  background-color: transparent;
+  border: none;
+}

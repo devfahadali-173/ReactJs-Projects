@@ -8,19 +8,7 @@
   transition:
     box-shadow 0.3s ease-out,
     transform 0.3s ease-out;
-  width: 232px;
-  @media screen and (width<=1010px) {
-    width: 40%;
-  }
-  @media screen and (width<=950px) {
-    width: 30%;
-  }
-  @media screen and (width<=768px) {
-    width: 100%;
-  }
-  @media screen and (width<=690px) {
-    width: 100%;
-  }
+  cursor: pointer;
 }
 .trend{
   display: flex;
