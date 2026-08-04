@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { searchhandle } from "../fetch/Api";
 import FavouriteProducts from "./FavouriteProducts";
+import Cart from "./Cart";
 function Navbar() {
   const [profileNavbar, setProfileNavbar] = useState(false);
   const [SearchBarShow, setSearchBarShow] = useState(false);
@@ -12,11 +13,11 @@ function Navbar() {
   const [SearchBar, setSearchBar] = useState("");
   const [SearchData, setSearchData] = useState([]);
   const [CartShow, setCartShow] = useState(false);
+  const [checklogin,setchecklogin]=useState("");
   const navigate = useNavigate();
   const [isDarkMode, setIsDarkMode] = useState(() => {
     return localStorage.getItem("darkmode") === "true";
   });
-
   useEffect(() => {
     if (isDarkMode) {
       localStorage.setItem("darkmode", "true");
@@ -29,6 +30,10 @@ function Navbar() {
   function search(item) {
     let data = searchhandle(item, setSearchData);
   }
+  useEffect(()=>{
+     const chklogin = localStorage.getItem("Login");
+     setchecklogin(chklogin);
+  },[Button])
   return (
     <>
       <div className="Navbar">
@@ -37,10 +42,9 @@ function Navbar() {
             src="/src\assets\freshmart_logo_preview.png"
             alt=""
             loading="lazy"
-            onClick={()=>navigate("/")}
+            onClick={() => navigate("/")}
           />
         </div>
-
         <div className="Navbar__Pages Navbar_SearchBaranddata">
           <div className="Navbar_Searchbar">
             <input
@@ -162,7 +166,7 @@ function Navbar() {
               <circle cx="8" cy="21" r="1" />
               <circle cx="19" cy="21" r="1" />
               <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
-            </svg>{" "}
+            </svg>
           </div>
           <div
             className="Navbar__icons Navbar__Search"
@@ -239,6 +243,15 @@ function Navbar() {
             </a>
           </div>
           <h1 className="Profile__heading">Profile</h1>
+          {checklogin === "true" ? (
+            <button className="Profile__button Profile__Button-Logout" onClick={()=>{localStorage.setItem("Login",false),setchecklogin(false)}}>
+              Logout
+            </button>
+          ) : (
+            <button className="Profile__button Profile__Button-Login" onClick={()=>navigate("/login")}>
+              Login
+            </button>
+          )}
         </div>
         <div
           className={`navbar__mobileView--Favourite ${FavouritesShow ? "is-open" : ""}`}
@@ -266,7 +279,7 @@ function Navbar() {
             </a>
           </div>
           <h1 className="Favourite__heading">Favourite</h1>
-          <FavouriteProducts/>
+          <FavouriteProducts />
         </div>
         <div
           className={`navbar__mobileView--Cart ${CartShow ? "is-open" : ""}`}
@@ -294,6 +307,7 @@ function Navbar() {
             </a>
           </div>
           <h1 className="Cart__heading">Cart</h1>
+          <Cart />
         </div>
         <div
           className={`navbar__mobileView--Search ${SearchBarShow ? "is-open" : ""}`}

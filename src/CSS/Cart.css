@@ -1,0 +1,115 @@
+.Cart__Checkboxandimg {
+  display: flex;
+  align-items: center;
+}
+.Cart__Container {
+  margin: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-x: auto;
+  height: 80vh;
+  /* width: 100%;
+    height: 100%; */
+}
+.Cart__button {
+  margin: 10px;
+}
+.Cart__Container button {
+  display: flex;
+  justify-content: flex-end;
+}
+.Cart__Checkboxandimg img {
+  width: 80%;
+  /* @media screen and (width >= 968px){
+        width: 40%;
+    } */
+}
+input[type="checkbox"].large-checkbox {
+  width: 14px;
+  height: 14px;
+  cursor: pointer; /* Makes it clear it is clickable */
+}
+.Cart__Count {
+  display: flex;
+  gap: 5px;
+}
+.Cart__Product {
+  display: flex;
+  background-color: silver;
+  padding: 5px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.Cart__Count--increase,
+.Cart__Count--decrease {
+  padding: 2px;
+  background-color: var(--button-bg);
+  border: 1px solid var(--button-bg);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.Cart__Count--decrease {
+  padding: 2px 4px;
+  background-color: var(--button-bg);
+  border: 1px solid var(--button-bg);
+  border-radius: 2px;
+}
+.Cart__Count p {
+  padding: 2px;
+  margin: 0;
+}
+.Cart__Checkboxandimg {
+  width: 30%;
+  @media screen and (width >= 968px) {
+    width: 15%;
+  }
+}
+.Cart__nameandcount {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10%;
+}
+.Cart__nameandcount h3 {
+  font-size: 15px;
+  @media screen and (width > 968px) {
+    font-size: 20px;
+  }
+}
+.Cart_AddToCart {
+  padding: 10px;
+  width: fit-content;
+  background-color: var(--button-bg);
+  font-size: 15px;
+  border: 2px solid var(--button-bg);
+  border-radius: 10px;
+}
+.Cart__button {
+  display: flex;
+  /* justify-content: flex-end; */
+}
+
+.Cart__Delete {
+  display: flex;
+  align-items: center;
+  padding-inline-end: 15px;
+}
+
+
+.Cart_nameandothers{
+        display: flex;
+    width: stretch;
+    justify-content: space-between;
+}
+.Cart__AddtoCartandamount{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+}
+.Cart_TotalAmount{
+font-size: larger;
+color: var(--button-bg);
+padding: 10px;
+}

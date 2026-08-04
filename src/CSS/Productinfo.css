@@ -3,18 +3,18 @@
     gap: 20px;
      @media screen and (width >= 968px) {
         flex-direction: column;
-        width: 30%;
+        width: 15%;
         gap: 30px;
     }
 }
 .Images_otherImage{
     width: 25%;
      @media screen and (width >= 968px) {
-       /* width: 50%; */
        width: 100%;
     }
 }
 .Productinfo__images--mainImage{
+     width: 100%;
     @media screen and (width >= 968px) {
        width: 100%;
     }
@@ -23,6 +23,7 @@
     margin-inline: 20px;
     margin-block-end: 20px;
     display: flex;
+    /* width: 100%; */
     flex-direction: column;
     @media screen and (width >= 968px) {
       flex-direction: row;
@@ -32,16 +33,14 @@
 .Productinfo__Container p{
     font-size: 24px;
 }
-.Images_otherImage{
-   /* / background-color: ; */
-}
 .Productinfo_images{
     display: flex;
     flex-direction: column;
     gap: 20px;
+    /* width: 70%; */
     @media screen and (width >= 968px) {
         flex-direction: row-reverse;
-        gap: 30px;
+        gap: 15px;
     }
 }
 .Productinfo__metaData{
@@ -76,6 +75,7 @@ margin: 0;padding: 0;
     background-color: var(--button-bg);
     border: 2px solid var(--button-bg);
     border-radius: 5px;
+    cursor: pointer;
 }
 .metaData_AddtoCart button{
     padding: 10px 15px;
@@ -84,6 +84,7 @@ margin: 0;padding: 0;
     border-radius: 5px;
     border:2px solid var(--button-bg);
     font-size: 22px;
+    cursor: pointer;
 }
 .metaData_others{
     margin-block-start: 15px;

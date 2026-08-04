@@ -37,7 +37,9 @@
   display: flex;
   justify-content: center;
 }
-
+.faq-icon{
+  cursor: pointer;
+}
 .faq__container--leftside {
   width: 40%;
   padding-block-start: 35px;

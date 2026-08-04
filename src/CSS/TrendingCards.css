@@ -96,6 +96,7 @@ border-radius: 30px;
   color: var(--button-color);
   border-radius: 10px;
   margin-block-start: 10px;
+  cursor: pointer;
 }
 .TrendingCards__Count{
   padding-block-start: 10px;
@@ -103,5 +104,6 @@ border-radius: 30px;
   gap: 5px;
 }
 .TrendingCards__Count--increase,.TrendingCards__Count--decrease{
+  cursor: pointer;
   padding-inline: 5px;
 }

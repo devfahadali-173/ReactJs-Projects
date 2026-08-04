@@ -42,7 +42,7 @@ img {
   background-color: var(--icon--bg);
   padding: 5px 8px;
   border-radius: 50%;
-
+  cursor: pointer;
   @media screen and (width >=962px) {
     padding: 10px 13px;
   }
@@ -65,6 +65,8 @@ img {
 
 .navbar__mobileView--Profile.is-open {
   transform: translateX(0);
+      overflow-x: auto;
+    overflow-y: auto;
 }
 
 .navbar__mobileView--Search {
@@ -84,7 +86,8 @@ img {
 
 .navbar__mobileView--Search.is-open {
   transform: translateX(0);
-
+       overflow-x: auto;
+    overflow-y: auto;
   @media screen and (width >=962px) {
     transform: translateX(100%);
   }
@@ -107,6 +110,8 @@ img {
 
 .navbar__mobileView--Favourite.is-open {
   transform: translateX(0);
+      overflow-x: auto;
+    overflow-y: auto;
 }
 
 .navbar__mobileView--Cart {
@@ -226,8 +231,16 @@ img {
   font-weight: 500;
   margin-block-start: 10px;
   margin-inline-start: 10px;
+  cursor: pointer;
 }
-
+.Profile__button{
+  width: fit-content;
+  border-radius: 20px;
+  padding: 5px 12px;
+  display: inline;
+  margin-inline: 10px;
+  background-color: var(--button-bg);
+}
 .navbar__mobileView--SearchData {
   display: flex;
   background-color: var(--bg-card);

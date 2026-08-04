@@ -7,13 +7,13 @@ export const FavouriteSlice=createSlice({
     initialState,
     reducers:{
        addorremovevalue:(state,actions)=>{
-        const {id,name,image}=actions.payload;
+        const {id,name,image,price}=actions.payload;
         const idexists=state.Favourities.some((item)=>item.id===id);
         if(idexists){
            state.Favourities=state.Favourities.filter((item)=>item.id!==id)
         }
         else{
-            state.Favourities.push({id,name,image})
+            state.Favourities.push({id,name,image,price})
         }
        }
     }

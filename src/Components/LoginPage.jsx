@@ -18,7 +18,9 @@ function LoginPage() {
     const emaillocal = localStorage.getItem("Email");
     const passwordlocal = localStorage.getItem("Passowrd");
     if (emaillocal === email && password === passwordlocal) {
+      localStorage.setItem("Login",true);
       navigate("/");
+
     } else {
       toast.warning("Your Credentials are not correct!");
     }

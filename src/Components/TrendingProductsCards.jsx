@@ -5,7 +5,11 @@ import "../CSS/TrendingProductsCards.css";
 import TrendingCards from "./TrendingCards";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { fetchAllCategories, getProductsByCategory } from "../fetch/Api.js";
+import { AddintoCartFavourites } from "../Slice/CartSlice.js";
+import { useDispatch } from "react-redux";
+import { ToastContainer,toast } from "react-toastify";
 function TrendingProductsCards() {
+  const dispatch=useDispatch();
   const [AllProducts, setAllProducts] = useState([]);
   const [Grocery, setGrocery] = useState([]);
   const [Laptop, setLaptop] = useState([]);
@@ -17,18 +21,39 @@ function TrendingProductsCards() {
     const filtereddata = data.filter((e) => e.rating >= 3);
     return filtereddata;
   }
-const loadingSlots = Array.from({ length: 8 }, (_, index) => index + 1);
+  // useEffect(() => {
+  //   setFavouriteAdvanced(
+  //     Favourite.map((item) => ({
+  //       ...item,
+  //       isChecked: false,
+  //       count: 0,
+  //     })),
+  //   );
+  // }, [Favourite]);
+  const loadingSlots = Array.from({ length: 8 }, (_, index) => index + 1);
   useEffect(() => {
     async function getGrocery() {
       const data = await getProductsByCategory("groceries");
       const filtereddatagroceries = data.filter((e) => e.rating >= 3);
-      setGrocery(filtereddatagroceries);
+      setGrocery(
+        filtereddatagroceries.map((item) => ({
+          ...item,
+          isChecked: false,
+          count: 0,
+        })),
+      );
       setisloading(false);
     }
     async function getLaptop() {
       const data = await getProductsByCategory("laptops");
       const filtereddatalaptop = data.filter((e) => e.rating >= 3);
-      setLaptop(filtereddatalaptop);
+      setLaptop(
+        filtereddatalaptop.map((item) => ({
+          ...item,
+          isChecked: false,
+          count: 0,
+        })),
+      );
       setisloading(false);
     }
     getGrocery();
@@ -37,8 +62,79 @@ const loadingSlots = Array.from({ length: 8 }, (_, index) => index + 1);
   const { data: CategoriesData, isLoading } = useQuery({
     queryKey: ["Categories"],
     queryFn: getProductsData,
-    placeholderData:keepPreviousData
+    placeholderData: keepPreviousData,
   });
+  const categoriesList = CategoriesData || [];
+  useEffect(() => {
+    setAllProducts(
+      categoriesList.map((item) => ({
+        ...item,
+        isChecked: false,
+        count: 0,
+      })),
+    );
+  }, [CategoriesData]);
+  function toggleincreasegrocery(id) {
+    setGrocery((prev) =>
+      prev.map((item) =>
+        item.id === id ? { ...item, count: item.count + 1 } : item,
+      ),
+    );
+  }
+  function toggledecreasegrocery(id) {
+    setGrocery((prev) =>
+      prev.map((item) =>
+        item.id === id && item.count > 0
+          ? { ...item, count: item.count - 1 }
+          : item,
+      ),
+    );
+  }
+  function toggleincreaselaptop(id) {
+    setLaptop((prev) =>
+      prev.map((item) =>
+        item.id === id ? { ...item, count: item.count + 1 } : item,
+      ),
+    );
+  }
+  function toggledecreaselaptop(id) {
+    setLaptop((prev) =>
+      prev.map((item) =>
+        item.id === id && item.count > 0
+          ? { ...item, count: item.count - 1 }
+          : item,
+      ),
+    );
+  }
+  function toggleincreaseallproducts(id) {
+    setAllProducts((prev) =>
+      prev.map((item) =>
+        item.id === id ? { ...item, count: item.count + 1 } : item,
+      ),
+    );
+  }
+  function toggledecreasallproducts(id) {
+    setAllProducts((prev) =>
+      prev.map((item) =>
+        item.id === id && item.count > 0
+          ? { ...item, count: item.count - 1 }
+          : item,
+      ),
+    );
+  }
+  function toogleaddtocart(Tid, Tname, Timage, Tcount, Tprice) {
+    const data = {
+      id: Tid,
+      name: Tname,
+      image: Timage,
+      count: Tcount,
+      price: Tprice,
+    };
+    if (Tcount > 0) {
+      dispatch(AddintoCartFavourites(data));
+      toast.success("Add to Cart Successfully")
+    }
+  }
   const postperpage = 12;
   const totalpages = Math.ceil(CategoriesData?.length / postperpage);
   const start = currentpage * postperpage;
@@ -90,7 +186,7 @@ const loadingSlots = Array.from({ length: 8 }, (_, index) => index + 1);
                       rating=""
                     />
                   ))
-                : CategoriesData.slice(start, end).map((e) => (
+                : AllProducts.slice(start, end).map((e) => (
                     <TrendingCards
                       key={e.id}
                       id={e.id}
@@ -99,6 +195,12 @@ const loadingSlots = Array.from({ length: 8 }, (_, index) => index + 1);
                       price={e.price}
                       rating={e.rating}
                       category={e.category}
+                      count={e.count}
+                      increasecount={() => toggleincreaseallproducts(e.id)}
+                      decreasecount={() => toggledecreasallproducts(e.id)}
+                      addtocart={() =>
+                        toogleaddtocart(e.id, e.title, e?.images[0], e.count, e.price)
+                      }
                     />
                   ))}
               <br />
@@ -128,23 +230,23 @@ const loadingSlots = Array.from({ length: 8 }, (_, index) => index + 1);
           <div class="Products__Cards">
             {isloading
               ? loadingSlots.map((e) => (
-                  <TrendingCards
-                    key={e}
-                    image=""
-                    name=""
-                    price=""
-                    rating=""
-                  />
+                  <TrendingCards key={e} image="" name="" price="" rating="" />
                 ))
               : Grocery.map((e) => (
                   <TrendingCards
-                     key={e.id}
-                      id={e.id}
-                      image={e?.images[0]}
-                      name={e.title}
-                      price={e.price}
-                      rating={e.rating}
-                      category={e.category}
+                    key={e.id}
+                    id={e.id}
+                    image={e?.images[0]}
+                    name={e.title}
+                    price={e.price}
+                    rating={e.rating}
+                    category={e.category}
+                    count={e.count}
+                    increasecount={() => toggleincreasegrocery(e.id)}
+                    decreasecount={() => toggledecreasegrocery(e.id)}
+                    addtocart={() =>
+                      toogleaddtocart(e.id, e.title, e?.images[0], e.count, e.price)
+                    }
                   />
                 ))}
           </div>
@@ -153,27 +255,28 @@ const loadingSlots = Array.from({ length: 8 }, (_, index) => index + 1);
           <div class="Products__Cards">
             {isloading
               ? loadingSlots.map((e) => (
-                  <TrendingCards
-                    key={e}
-                    image=""
-                    name=""
-                    price=""
-                    rating=""
-                  />
+                  <TrendingCards key={e} image="" name="" price="" rating="" />
                 ))
               : Laptop.map((e) => (
                   <TrendingCards
                     key={e.id}
-                      id={e.id}
-                      image={e?.images[0]}
-                      name={e.title}
-                      price={e.price}
-                      rating={e.rating}
-                      category={e.category}
+                    id={e.id}
+                    image={e?.images[0]}
+                    name={e.title}
+                    price={e.price}
+                    rating={e.rating}
+                    category={e.category}
+                    count={e.count}
+                    increasecount={() => toggleincreaselaptop(e.id)}
+                    decreasecount={() => toggledecreaselaptop(e.id)}
+                    addtocart={() =>
+                      toogleaddtocart(e.id, e.title, e?.images[0], e.count, e.price)
+                    }
                   />
                 ))}
           </div>
         )}
+        <ToastContainer/>
       </div>
     </div>
   );

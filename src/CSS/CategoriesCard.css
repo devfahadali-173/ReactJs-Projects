@@ -5,6 +5,7 @@
   border-radius: 16px;
   text-align: center;
   padding: 40px;
+  cursor: pointer;
   transition:
     box-shadow 0.3s ease-out,
     transform 0.3s ease-out;

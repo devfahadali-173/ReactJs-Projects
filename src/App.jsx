@@ -9,6 +9,7 @@ import HomePage from './Components/HomePage';
 import Navbar from './Components/Navbar'; 
 import ProductPage from './Components/Productpage'; 
 import Productinfo from './Components/Productinfo'; 
+import Checkout from './Components/Checkout';
 
 function App() { 
   return ( 
@@ -16,6 +17,7 @@ function App() {
       <Routes> 
         <Route path="/" element={<HomePage />} /> 
         <Route path="/Cart" element={<Cart />} /> 
+        <Route path="/Checkout" element={<Checkout />} /> 
         <Route path="/product/:slug" element={<ProductPage />} /> 
         <Route path="/productinfo/:Category/:Productname" element={<Productinfo />} /> 
         <Route path="/Login" element={<LoginPage />} /> 

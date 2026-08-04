@@ -4,7 +4,8 @@ import Skeleton from "react-loading-skeleton";
 import { useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { addorremovevalue } from "../Slice/FavouriteSlice";
-const TrendingCards = ({ id, name, image, price, rating, category }) => {
+import { ToastContainer,toast } from "react-toastify";
+const TrendingCards = ({ id, name, image, price, rating, category, count,increasecount,decreasecount,addtocart }) => {
   const navigate = useNavigate();
   const truncateText = (text) => {
     if (!text) return "";
@@ -12,7 +13,7 @@ const TrendingCards = ({ id, name, image, price, rating, category }) => {
   };
   const urlSlug = name.toLowerCase().replaceAll(" ", "-");
   const favouriteSlice = useSelector((state) => state.favourite.Favourities);
-  const chkFavouriteId = favouriteSlice.some((item)=>item.id==id);
+  const chkFavouriteId = favouriteSlice.some((item) => item.id == id);
   const dispatch = useDispatch();
   return (
     <>
@@ -30,7 +31,12 @@ const TrendingCards = ({ id, name, image, price, rating, category }) => {
             <div
               className="TrendingCards__Hearts "
               onClick={(e) => {
-                return (e.stopPropagation(), dispatch(addorremovevalue({id,name,image})));
+                return (
+                
+                  e.stopPropagation(),
+                  dispatch(addorremovevalue({ id, name, image, price }))
+                 
+                );
               }}
             >
               <svg
@@ -94,15 +100,29 @@ const TrendingCards = ({ id, name, image, price, rating, category }) => {
 
           {name != "" ? (
             <div className="TrendingCards__Count">
-              <button className="TrendingCards__Count--increase">-</button>
-              <p>0</p>
-              <button className="TrendingCards__Count--decrease">+</button>
+              <button
+                className="TrendingCards__Count--decrease"
+                onClick={(e) => {
+                  return (e.stopPropagation(),decreasecount());
+                }}
+              >
+                -
+              </button>
+              <p>{count}</p>
+              <button
+                className="TrendingCards__Count--increase"
+                onClick={(e) => {
+                  return (e.stopPropagation(),increasecount());
+                }}
+              >
+                +
+              </button>
             </div>
           ) : (
             <Skeleton />
           )}
           {name != "" ? (
-            <button id="TrendingCards__AddtoCart">Add To Cart &rarr;</button>
+            <button id="TrendingCards__AddtoCart" onClick={(e)=>{e.stopPropagation(),addtocart()}}>Add To Cart &rarr;</button>
           ) : (
             <Skeleton />
           )}

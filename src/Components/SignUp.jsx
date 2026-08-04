@@ -61,7 +61,7 @@ function SignUp() {
             value="email"
             id="username"
             name="username"
-            type={showPassword ? "text" : "password"}
+            type="text" 
             placeholder="Enter your Email"
             change={(e) => setEmail(e.target.value)}
           />

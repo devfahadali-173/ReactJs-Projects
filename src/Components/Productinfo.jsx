@@ -5,24 +5,52 @@ import Footer from "./Footer";
 import { getProductbyid } from "../fetch/Api";
 import "../CSS/Productinfo.css";
 import Skeleton from "react-loading-skeleton";
+import { useDispatch } from "react-redux";
+import { AddintoCartFavourites } from "../Slice/CartSlice.js";
+
 const Productinfo = () => {
   const [loading, setloading] = useState(true);
   const { Productname } = useParams();
   const productId = localStorage.getItem("ProductId");
-  const [productdata, setProductData] = useState(null);
+  const [productdata, setProductData] = useState([]);
   const [mainimage, setMainImage] = useState(null);
   const numericRating = productdata?.rating
     ? Math.round(productdata.rating)
     : 0;
+  const dispatch = useDispatch();
   useEffect(() => {
     const data = async () => {
       const product = await getProductbyid(productId);
       setProductData(product);
+      setProductData((prev)=>({...prev,count:0}))
+      // console.log(product);
       setMainImage(product?.images[0]);
       setloading(false);
     };
     data();
   }, [productId]);
+  function toggleincreaseallproducts(id) {
+   setProductData((prev)=>({...prev,count:prev.count+1}))
+  }
+  function toggledecreasallproducts(id) {
+       if(productdata.count>0){
+       setProductData((prev)=>({...prev,count:prev.count-1}))
+       }
+
+  }
+  function toogleaddtocart() {
+    const data = {
+      id: productdata.id,
+      name: productdata.title,
+      image: productdata?.images[0],
+      count: productdata.count,
+      price: productdata.price,
+    };
+    if (productdata.count > 0) {
+      dispatch(AddintoCartFavourites(data));
+    }
+  }
+
   return (
     <>
       <Navbar />
@@ -55,7 +83,7 @@ const Productinfo = () => {
                 ))}
           </div>
         </div>
-        <div class="Productinfo__metaData">
+        <div className="Productinfo__metaData">
           <div>
             {loading === true ? <Skeleton /> : <h1>{productdata?.title}</h1>}
             {loading === true ? (
@@ -88,14 +116,14 @@ const Productinfo = () => {
               </div>
             )}
           </div>
-          <div class="metaData__price">
+          <div className="metaData__price">
             {loading === true ? (
               <Skeleton height="100%" width="100%" />
             ) : (
               <h1>${productdata?.price}</h1>
             )}
           </div>
-          <div class="metaData__Description">
+          <div className="metaData__Description">
             {loading === true ? (
               <Skeleton
                 count={4}
@@ -108,7 +136,7 @@ const Productinfo = () => {
             )}
           </div>
           <div>
-            <div class="metaData__Description metaData_stock">
+            <div className="metaData__Description metaData_stock">
               {loading === true ? (
                 <Skeleton />
               ) : (
@@ -120,15 +148,15 @@ const Productinfo = () => {
                 <Skeleton />
               ) : (
                 <div style={{ display: "flex" }}>
-                  <button className="metaData_counter-increase">-</button>
-                  <p>0</p>
-                  <button className="metaData_counter-decrease">+</button>
+                  <button className="metaData_counter-decrease" onClick={()=>toggledecreasallproducts(productdata.id)}>-</button>
+                  <p>{productdata.count}</p>
+                  <button className="metaData_counter-increase" onClick={()=>toggleincreaseallproducts(productdata.id)}>+</button>
                 </div>
               )}
             </div>
           </div>
-          <div class="metaData_AddtoCart">
-            {loading === true ? <Skeleton /> : <button>Add To Card</button>}
+          <div className="metaData_AddtoCart">
+            {loading === true ? <Skeleton /> : <button onClick={()=>toogleaddtocart()}>Add To Card</button>}
           </div>
 
           <div className="metaData_others">
@@ -154,7 +182,7 @@ const Productinfo = () => {
               <b>Tags:</b>{" "}
               {loading ? (
                 <Skeleton width="150px" style={{ display: "inline-block" }} />
-              ) : /* If your tags are an array, join them with commas to prevent a crash */
+              ) : 
               Array.isArray(productdata?.tags) ? (
                 productdata?.tags.join(", ")
               ) : (
