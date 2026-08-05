@@ -1,91 +1,92 @@
-.Favourite__Checkboxandimg{
-    display: flex;
-    align-items: center;
+.Favourite__Checkboxandimg {
+  display: flex;
+  align-items: center;
 }
-.Favourite__Container{
-    margin: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    /* width: 100%;
+.Favourite__Container {
+  margin: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 80vh;
+  overflow-x: auto;
+  /* width: 100%;
     height: 100%; */
-
 }
-.Favourite__Container button{
-    display: flex;
-    justify-content: flex-end;
-    cursor: pointer;
+.Favourite__Container button {
+  display: flex;
+  justify-content: flex-end;
+  cursor: pointer;
 }
-.Favourite__Checkboxandimg img{
-    width: 80%;
-    /* @media screen and (width >= 968px){
+.Favourite__Checkboxandimg img {
+  width: 80%;
+  /* @media screen and (width >= 968px){
         width: 40%;
     } */
 }
 input[type="checkbox"].large-checkbox {
-    width: 14px;
-    height: 14px;
-    cursor: pointer; /* Makes it clear it is clickable */
+  width: 14px;
+  height: 14px;
+  cursor: pointer; /* Makes it clear it is clickable */
 }
-.Favourite__Count{
-    display: flex;
-    gap: 5px;
-
+.Favourite__Count {
+  display: flex;
+  gap: 5px;
 }
-.Favourite__Product{
-    display: flex;
-    background-color: silver;
-    padding: 5px;
-    border-radius: 5px;
-    cursor: pointer;
+.Favourite__Product {
+  display: flex;
+  background-color: silver;
+  padding: 5px;
+  border-radius: 5px;
+  cursor: pointer;
 }
-.Favourite__Count--increase,.Favourite__Count--decrease{
-/* padding: 0;margin: 0; */
-padding: 2px;
-background-color: var(--button-bg);
-border: 1px solid var(--button-bg);
-border-radius: 2px;
+.Favourite__Count--increase,
+.Favourite__Count--decrease {
+  /* padding: 0;margin: 0; */
+  padding: 2px;
+  background-color: var(--button-bg);
+  border: 1px solid var(--button-bg);
+  border-radius: 2px;
 }
-.Favourite__Count--decrease{
-/* padding: 0;margin: 0; */
-padding: 2px 4px;
-background-color: var(--button-bg);
-border: 1px solid var(--button-bg);
-border-radius: 2px;
+.Favourite__Count--decrease {
+  /* padding: 0;margin: 0; */
+  padding: 2px 4px;
+  background-color: var(--button-bg);
+  border: 1px solid var(--button-bg);
+  border-radius: 2px;
 }
-.Favourite__Count p{
-    padding: 2px;margin: 0;
+.Favourite__Count p {
+  padding: 2px;
+  margin: 0;
 }
-.Favourite__Checkboxandimg{
-    width: 30%;
-@media screen and (width >= 968px){
+.Favourite__Checkboxandimg {
+  width: 30%;
+  @media screen and (width >= 968px) {
     width: 15%;
+  }
 }
+.Favourite__nameandcount {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10%;
 }
-.Favourite__nameandcount{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap:10%;
-  
-}
-.Favourite__nameandcount h3{
-font-size: 15px;
-@media screen and (width > 968px){
+.Favourite__nameandcount h3 {
+  font-size: 15px;
+  @media screen and (width > 968px) {
     font-size: 20px;
+  }
 }
+.Favourite_AddToCart {
+  padding: 10px;
+  width: fit-content;
+  background-color: var(--button-bg);
+  font-size: 15px;
+  border: 2px solid var(--button-bg);
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 10px;
 }
-.Favourite_AddToCart{
-    padding: 10px;
-    width: fit-content;
-    background-color: var(--button-bg);
-    font-size: 15px;
-    border: 2px solid var(--button-bg);
-    border-radius: 10px;
-    cursor: pointer;
-    
-}
-.Favourite__button{
-    display: flex;
-    justify-content: flex-end;
+.Favourite__button {
+  display: flex;
+  justify-content: flex-end;
 }

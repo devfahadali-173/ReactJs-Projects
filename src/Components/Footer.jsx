@@ -1,5 +1,6 @@
 import React from "react";
 import "../CSS/Footer.css";
+import {HashLink} from "react-router-hash-link"
 function Footer() {
   return (
     <>
@@ -28,13 +29,13 @@ function Footer() {
           </div>
         </div>
         <div class="Footer__mainContainer--Section">
-          <h3>Ultras</h3>
-          <p>About Us</p>
-          <p>Conditions</p>
-          <p>Our Journals</p>
-          <p>Careers</p>
-          <p>Affliate Program</p>
-          <p>Ultra Press</p>
+          <h3>Links</h3>
+          <p><HashLink smooth to="/#Navbar">Navbar</HashLink></p>
+          <p><HashLink smooth to="/#HomePage__HeroSection">Hero Section</HashLink></p>
+          <p><HashLink smooth to="/#Categories__Section">Categories</HashLink></p>
+          <p><HashLink smooth to="/#Trending_products">Trending Products</HashLink></p>
+          <p><HashLink smooth to="/#FAQ__Section">FAQ</HashLink></p>
+
         </div>
         <div class="Footer__mainContainer--Section">
           <h3>Customer Service</h3>

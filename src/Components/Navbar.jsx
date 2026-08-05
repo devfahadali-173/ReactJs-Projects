@@ -36,7 +36,7 @@ function Navbar() {
   },[Button])
   return (
     <>
-      <div className="Navbar">
+      <div className="Navbar" id="Navbar">
         <div className="Navbar__Logo">
           <img
             src="/src\assets\freshmart_logo_preview.png"

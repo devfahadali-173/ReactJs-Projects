@@ -94,7 +94,9 @@ function FavouriteProducts() {
             </div>
           );
         })}
-        {FavouriteAdvanced.length > 0 && (
+       
+      </div>
+       {FavouriteAdvanced.length > 0 && (
           <div className="Favourite__button">
             <button
               className="Favourite_AddToCart"
@@ -105,7 +107,6 @@ function FavouriteProducts() {
             <ToastContainer />
           </div>
         )}
-      </div>
     </>
   );
 }

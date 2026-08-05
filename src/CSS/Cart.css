@@ -84,6 +84,7 @@ input[type="checkbox"].large-checkbox {
   font-size: 15px;
   border: 2px solid var(--button-bg);
   border-radius: 10px;
+  cursor: pointer;
 }
 .Cart__button {
   display: flex;
@@ -96,20 +97,33 @@ input[type="checkbox"].large-checkbox {
   padding-inline-end: 15px;
 }
 
-
-.Cart_nameandothers{
-        display: flex;
-    width: stretch;
-    justify-content: space-between;
+.Cart_nameandothers {
+  display: flex;
+  width: stretch;
+  justify-content: space-between;
 }
-.Cart__AddtoCartandamount{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    
+.Cart__AddtoCartandamount {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  @media screen and (width < 962px) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
-.Cart_TotalAmount{
-font-size: larger;
-color: var(--button-bg);
-padding: 10px;
+.Cart_TotalAmount {
+  font-size: larger;
+  color: var(--button-bg);
+  padding: 10px;
+}
+.Cart_TotalAmount h2 {
+  @media screen and (width <= 1000px) {
+    font-size: 25px;
+  }
+  @media screen and (width <= 600px) {
+    font-size: 20px;
+  }
+  @media screen and (width <= 492px) {
+    font-size: 15px;
+  }
 }

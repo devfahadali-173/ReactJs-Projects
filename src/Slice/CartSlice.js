@@ -29,10 +29,13 @@ export const CartSlice = createSlice({
          Deleteproduct:(state,actions)=>{
             console.log(actions.payload);
             state.Cart=state.Cart.filter((prod)=>prod.id!==actions.payload)
+        },
+        ClearCart:(state,actions)=>{
+            state.Cart=[];
         }
 
 
     }
 })
-export const { AddintoCartFavourites,Increasecount,Decreasecount,Deleteproduct } = CartSlice.actions;
+export const { AddintoCartFavourites,Increasecount,Decreasecount,Deleteproduct,ClearCart } = CartSlice.actions;
 export default CartSlice.reducer

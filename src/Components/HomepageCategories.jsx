@@ -36,7 +36,7 @@ function HomepagCategories() {
 
   return (
     <>
-      <div class="Categories">
+      <div class="Categories" id="Categories__Section">
         <h1>Categories</h1>
         <div class="Categories__Card">
           {CategoriesData.map((e) => (

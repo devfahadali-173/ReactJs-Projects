@@ -1,139 +1,135 @@
-import React, { useState } from "react";
-import { useSelector } from "react-redux";
-import { useEffect } from "react";
-import "../CSS/Cart.css";
-import { useDispatch } from "react-redux";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import "../CSS/Cart.css";
+
 import {
   Decreasecount,
   Deleteproduct,
   Increasecount,
 } from "../Slice/CartSlice";
-// import { AddintoCartCarts } from "../Slice/CartSlice";
+
 function Cart() {
   const navigate = useNavigate();
-  const CART = useSelector((state) => state.cart.Cart);
-  const [Totalamount, setTotalamount] = useState("");
-  const [CartAdvanced, setCartAdvanced] = useState([]);
-  console.log(CartAdvanced);
   const dispatch = useDispatch();
-  useEffect(() => {
-    const totalPrice = CART.reduce((accumulator, currentProduct) => {
-      return accumulator + (currentProduct.price * currentProduct.count);
-    }, 0).toFixed(2);
-    setTotalamount(totalPrice);
-    setCartAdvanced(
-      CART.map((item) => ({
-        ...item,
-        Totalprice: item.price * item.count,
-        isChecked: false,
-      })),
-    );
-  }, [CART]);
-  // function togglecheckbox(id) {
-  //   setCartAdvanced((prev) =>
-  //     prev.map((item) =>
-  //       item.id === id ? { ...item, isChecked: !item.isChecked } : item,
-  //     ),
-  //   );
-  // }
-  // function toggleincrease(id) {
-  //   setCartAdvanced((prev) =>
-  //     prev.map((item) =>
-  //       item.id === id ? { ...item, count: item.count + 1 } : item,
-  //     ),
-  //   );
-  // }
-  // function toggledecrease(id) {
-  //   setCartAdvanced((prev) =>
-  //     prev.map((item) =>
-  //       item.id === id && item.count > 0
-  //         ? { ...item, count: item.count - 1 }
-  //         : item,
-  //     ),
-  //   );
-  // }
-  function toogleaddtocart() {
-    CartAdvanced.map((item) => {
-      const data = {
-        id: item.id,
-        name: item.name,
-        image: item.image,
-        count: item.count,
-        price: item.price,
-      };
-      if (item.isChecked && item.count > 0) {
-        dispatch(AddintoCartCarts(data));
-      }
-    });
+
+  const CART = useSelector((state) => state.cart.Cart);
+
+  const [Totalamount, setTotalamount] = useState("0.00");
+  const [CartAdvanced, setCartAdvanced] = useState([]);
+
+ useEffect(() => {
+  if (!Array.isArray(CART)) {
+    setTotalamount("0.00");
+    setCartAdvanced([]);
+    return;
   }
-  function checkout() {
+
+  const totalPrice = CART.reduce(
+    (acc, item) => acc + item.price * item.count,
+    0
+  );
+
+  setTotalamount(totalPrice.toFixed(2));
+
+  setCartAdvanced(
+    CART.map((item) => ({
+      ...item,
+      Totalprice: item.price * item.count,
+    }))
+  );
+}, [CART]);
+
+
+  const checkout = async () => {
     const checklogin = localStorage.getItem("Login");
-    if (checklogin === "true") {
-      navigate("/checkout");
+
+    if (checklogin !== "true") {
+      if (window.confirm("You need to login first.")) {
+        navigate("/login");
+      }
+      return;
     }
-    if (window.confirm("You want to login!")) {
-      navigate("/login");
+
+    if (CART.length === 0) {
+      alert("Your cart is empty.");
+      return;
     }
-  }
+
+    try {
+      const response = await axios.post(
+        "http://localhost:3000/payment",
+        {
+          totalBill: Totalamount,
+          items: CART,
+        }
+      );
+
+      if (response.status === 200 && response.data.url) {
+        window.location.href = response.data.url;
+      }
+    } catch (error) {
+      console.error(error);
+      alert("Payment Failed");
+    }
+  };
+
   return (
     <>
       <div className="Cart__Container">
-        {CartAdvanced.map((prod) => {
-          return (
-            <div className="Cart__Product" key={prod.id}>
-              <div className="Cart__Checkboxandimg">
-                <img src={prod.image} />
-              </div>
-              <div className="Cart_nameandothers">
-                <div className="Cart__nameandcount">
-                  <h3>{prod.name}</h3>
-                  <div className="Cart__Count">
-                    <button
-                      className="Cart__Count--decrease"
-                      onClick={() => dispatch(Decreasecount(prod.id))}
-                    >
-                      -
-                    </button>
-                    <p>{prod.count}</p>
-                    <button
-                      className="Cart__Count--increase"
-                      onClick={() => dispatch(Increasecount(prod.id))}
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-                <div
-                  class="Cart__Delete"
-                  onClick={() => dispatch(Deleteproduct(prod.id))}
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="red"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="lucide lucide-trash-icon lucide-trash"
+        {CartAdvanced.map((prod) => (
+          <div className="Cart__Product" key={prod.id}>
+            <div className="Cart__Checkboxandimg">
+              <img src={prod.image} alt={prod.name} />
+            </div>
+
+            <div className="Cart_nameandothers">
+              <div className="Cart__nameandcount">
+                <h3>{prod.name}</h3>
+
+                <div className="Cart__Count">
+                  <button
+                    className="Cart__Count--decrease"
+                    onClick={() => dispatch(Decreasecount(prod.id))}
                   >
-                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
-                    <path d="M3 6h18" />
-                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                  </svg>
+                    -
+                  </button>
+
+                  <p>{prod.count}</p>
+
+                  <button
+                    className="Cart__Count--increase"
+                    onClick={() => dispatch(Increasecount(prod.id))}
+                  >
+                    +
+                  </button>
                 </div>
+
+                <h4>Rs. {prod.Totalprice}</h4>
+              </div>
+
+              <div
+                className="Cart__Delete"
+                onClick={() => dispatch(Deleteproduct(prod.id))}
+              >
+                🗑️
               </div>
             </div>
-          );
-        })}
+          </div>
+        ))}
       </div>
-      <div class="Cart__AddtoCartandamount">
-        <div class="Cart_TotalAmount">Total bill:{Totalamount}</div>
-        <div class="Cart__button">
-          <button className="Cart_AddToCart" onClick={() => checkout()}>
+
+      <div className="Cart__AddtoCartandamount">
+        <div className="Cart_TotalAmount">
+          <h2>Total Bill : Rs. {Totalamount}</h2>
+        </div>
+
+        <div className="Cart__button">
+          <button
+            className="Cart_AddToCart"
+            onClick={checkout}
+          >
             Proceed to Checkout
           </button>
         </div>

@@ -3,7 +3,7 @@ import React from 'react'
 function HeroSection() {
   return (
     <>
-    <div className="HomePage__MainCard">
+    <div className="HomePage__MainCard" id='HomePage__HeroSection'>
         <div class="HomePage__heroSection">
           <h1>100% Natural</h1>
           <p className="heroSection--p1">Fresh Smotthie and Summer juice</p>

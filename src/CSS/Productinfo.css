@@ -94,6 +94,7 @@ margin: 0;padding: 0;
 }
 .Productinfo__images--mainImage img{
 background-color: aliceblue;
+height: 73%;
 }
 .Images_otherImage img{
     background-color: antiquewhite;

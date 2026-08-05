@@ -32,7 +32,7 @@ const FAQ = () => {
   };
 
   return (
-    <div className="faq-section">
+    <div className="faq-section" id="FAQ__Section">
       <div class="faq__container">
         <div className="faq__container--leftside">
           <h2 className="faq-title">Frequently Asked Questions</h2>

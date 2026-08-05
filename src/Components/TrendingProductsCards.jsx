@@ -140,7 +140,7 @@ function TrendingProductsCards() {
   const start = currentpage * postperpage;
   const end = start + postperpage;
   return (
-    <div class="Products__MainContainer">
+    <div class="Products__MainContainer" id="Trending_products">
       <div class="Products_MetaData">
         <h1 className="Products_MetaData--heading">Trending Products</h1>
         <div className="Products_MetaData--Buttons">
